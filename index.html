@@ -937,7 +937,7 @@
     }
     formErr.textContent = "";
     var req = buildRequest();
-    lastMailto = "mailto:?subject=" + encodeURIComponent("DiaryCloud request to join — " + req.biz) + "&body=" + encodeURIComponent(req.text);
+    lastMailto = "mailto:hello@diarycloud.co.uk?subject=" + encodeURIComponent("DiaryCloud request to join — " + req.biz) + "&body=" + encodeURIComponent(req.text);
     openMail(lastMailto);
     formDone.hidden = false;
     formDone.scrollIntoView({ behavior:"smooth", block:"nearest" });
