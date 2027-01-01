@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="DiaryCloud — bookings, card payments and automatic chasers for salons, barbers and small businesses. 7-day free trial, then a founding offer of 50% off your first two months (£24.50 a month), then one flat £49 a month. No commission, no per-staff charges." />
+<link rel="icon" href="data:," />
+<title>DiaryCloud — Bookings, payments &amp; chasers, handled</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f3f6fc;
+    --bg-soft:#eaf0fa;
+    --surface:#ffffff;
+    --surface-2:#f7f9fd;
+    --ink:#0c1a2e;
+    --ink-soft:#33455f;
+    --muted:#5b6d88;
+    --line:#d9e2f0;
+    --brand:#0f6bff;
+    --brand-deep:#0a3d91;
+    --brand-ink:#ffffff;
+    --accent:#ffb020;
+    --good:#0a9d6c;
+    --good-bg:#e2f6ec;
+    --warn-bg:#fff3da;
+    --wa:#e7f6ec;
+    --wa-bubble:#ffffff;
+    --shadow:0 18px 44px rgba(12,35,75,.14);
+    --shadow-sm:0 6px 20px rgba(12,35,75,.10);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#081120;
+      --bg-soft:#0b1830;
+      --surface:#0f1e38;
+      --surface-2:#122541;
+      --ink:#edf3ff;
+      --ink-soft:#c3d2ea;
+      --muted:#93a7c6;
+      --line:#22385e;
+      --brand:#4d94ff;
+      --brand-deep:#7db1ff;
+      --accent:#ffb020;
+      --good:#3ecf97;
+      --good-bg:#0e2f24;
+      --warn-bg:#33270e;
+      --wa:#0d2135;
+      --wa-bubble:#173252;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+      --shadow-sm:0 6px 20px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:"Bricolage Grotesque","Manrope",sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
+  p{margin:0}
+  a{color:var(--brand)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{ min-height:2.75rem; }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Nav ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+  .wordmark{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.35rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px;min-height:44px}
+  .wordmark .cloudmark{width:34px;height:34px;flex:none}
+  .wordmark .logo{height:42px;width:auto;display:block;background:#fff;border-radius:10px;padding:3px 8px}
+  .nav nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+  .nav nav a{
+    color:var(--ink-soft);text-decoration:none;font-weight:700;font-size:.95rem;
+    padding:10px 12px;border-radius:10px;display:inline-flex;align-items:center;min-height:44px;
+  }
+  .nav nav a:hover{background:var(--surface-2);color:var(--ink)}
+  .nav .cta{margin-left:8px}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font:inherit;font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;
+    border-radius:14px;padding:12px 22px;min-height:48px;border:2px solid transparent;
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(15,107,255,.32)}
+  .btn-primary:hover{background:var(--brand-deep)}
+  @media (prefers-color-scheme: dark){ .btn-primary:hover{background:#2f7ef2} }
+  .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+  .btn-dark{background:var(--ink);color:var(--bg)}
+  .btn-small{padding:8px 16px;min-height:44px;font-size:.93rem;border-radius:12px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:56px 0 30px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .hero h1{font-size:clamp(2.4rem,5.4vw,3.9rem);font-weight:800}
+  .hero h1 .hl{color:var(--brand)}
+  .hero h1 .hl-amber{color:#e8930c}
+  @media (prefers-color-scheme: dark){ .hero h1 .hl-amber{color:var(--accent)} }
+  .hero .lede{font-size:1.18rem;color:var(--ink-soft);margin-top:18px;max-width:34rem;font-weight:500}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .hero-note{margin-top:14px;color:var(--muted);font-weight:600;font-size:.95rem}
+  .price-chip{
+    display:inline-flex;align-items:center;gap:8px;background:var(--surface);
+    border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:800;
+    box-shadow:var(--shadow-sm);margin-bottom:20px;font-size:.95rem;color:var(--ink-soft);
+  }
+  .price-chip strong{color:var(--ink)}
+  .price-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--good);flex:none}
+
+  /* Phone / diary mock */
+  .stage{position:relative;display:flex;justify-content:center}
+  .phone{
+    width:min(340px,88vw);background:var(--surface);border:1px solid var(--line);
+    border-radius:38px;box-shadow:var(--shadow);padding:14px 14px 18px;position:relative;z-index:2;
+  }
+  .phone .notch{width:110px;height:22px;background:var(--ink);border-radius:999px;margin:0 auto 12px;opacity:.9}
+  @media (prefers-color-scheme: dark){ .phone .notch{background:#000} }
+  .phone-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 10px}
+  .phone-head .biz{font-weight:800;font-size:1.02rem}
+  .phone-head .day{color:var(--muted);font-weight:700;font-size:.85rem}
+  .appt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--surface-2);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+  .appt .time{font-weight:800;font-size:.9rem;width:52px;flex:none}
+  .appt .who{flex:1;min-width:0}
+  .appt .who b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .appt .who span{color:var(--muted);font-size:.82rem;font-weight:600}
+  .tag{font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .tag-paid{background:var(--good-bg);color:var(--good)}
+  .tag-booked{background:#e3edff;color:#0f56c9}
+  @media (prefers-color-scheme: dark){ .tag-booked{background:#17335f;color:#8db6ff} }
+  .tag-free{background:transparent;border:1.5px dashed var(--line);color:var(--muted)}
+  .phone-foot{margin-top:6px;background:var(--brand);color:#fff;border-radius:14px;padding:11px 14px;font-weight:800;font-size:.92rem;display:flex;justify-content:space-between;align-items:center}
+  .float-card{
+    position:absolute;z-index:3;background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;box-shadow:var(--shadow);padding:12px 16px;font-weight:700;font-size:.9rem;
+    display:flex;gap:10px;align-items:center;max-width:250px;
+  }
+  .float-card small{display:block;color:var(--muted);font-weight:600}
+  .float-wa{top:26px;right:-6px}
+  .float-pay{bottom:34px;left:-10px}
+  .float-card .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+  .ic-wa{background:#dcf5e3}
+  .ic-pay{background:var(--warn-bg)}
+  @media (max-width:560px){ .float-wa{right:0} .float-pay{left:0} }
+
+  /* Trust strip */
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);margin-top:44px}
+  .trust ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
+  .trust li{
+    flex:1 1 180px;padding:16px 14px;text-align:center;font-weight:800;font-size:.98rem;color:var(--ink-soft);
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .trust li svg{flex:none}
+
+  section.block{padding:64px 0}
+  .block h2{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:800;max-width:22em}
+  .block .sub{color:var(--ink-soft);font-size:1.08rem;margin-top:12px;max-width:44rem;font-weight:500}
+
+  /* Feature rows */
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line)}
+  .feature:last-child{border-bottom:none}
+  .feature.flip .f-visual{order:2}
+  .feature h3{font-size:1.55rem;font-weight:800;margin-bottom:10px}
+  .feature p{color:var(--ink-soft);font-weight:500}
+  .feature ul{margin:16px 0 0;padding:0;list-style:none}
+  .feature ul li{padding:7px 0 7px 32px;position:relative;font-weight:600;color:var(--ink-soft)}
+  .feature ul li::before{
+    content:"";position:absolute;left:0;top:9px;width:20px;height:20px;border-radius:50%;
+    background:var(--good-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a9d6c' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat;
+  }
+  .f-visual{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px}
+  .mini-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px dashed var(--line);font-weight:600}
+  .mini-row:last-child{border-bottom:none}
+  .mini-row .amt{font-weight:800}
+  .mini-row small{color:var(--muted);display:block;font-weight:600}
+  .chaser-step{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .chaser-step:last-child{border-bottom:none}
+  .chaser-step .n{width:30px;height:30px;flex:none;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+  .chaser-step b{display:block}
+  .chaser-step span{color:var(--muted);font-weight:600;font-size:.92rem}
+
+  /* Manager / privacy panels */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .panel{border-radius:var(--radius);padding:30px;border:1px solid var(--line);background:var(--surface)}
+  .panel h3{font-size:1.45rem;font-weight:800;margin-bottom:10px}
+  .panel p{color:var(--ink-soft);font-weight:500}
+  .panel ul{margin:14px 0 0;padding-left:20px;color:var(--ink-soft);font-weight:600}
+  .panel ul li{padding:3px 0}
+  .panel-manager{background:var(--ink);color:var(--bg);border-color:transparent}
+  .panel-manager p,.panel-manager ul{color:inherit;opacity:.85}
+  .panel-manager .sig{margin-top:18px;font-family:"Bricolage Grotesque",sans-serif;font-size:1.1rem;font-weight:700;opacity:1}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .step .num{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;color:var(--brand)}
+  .step h3{font-size:1.15rem;font-weight:800;margin:8px 0 6px}
+  .step p{color:var(--ink-soft);font-weight:500;font-size:.97rem}
+
+  /* ---------- Demo ---------- */
+  .demo-shell{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+  .demo-top{background:var(--ink);color:var(--bg);padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .demo-top .biz-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.3rem}
+  .demo-top .biz-sub{opacity:.75;font-weight:600;font-size:.92rem}
+  .demo-stats{display:flex;gap:8px;flex-wrap:wrap;padding:16px 24px 0}
+  .stat{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:10px 16px;min-width:128px;flex:1}
+  .stat b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;display:block}
+  .stat span{color:var(--muted);font-weight:700;font-size:.82rem}
+  .demo-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:0}
+  .demo-col{padding:20px 24px 24px}
+  .demo-col + .demo-col{border-left:1px solid var(--line)}
+  .demo-col h3{font-size:1.05rem;font-weight:800;margin-bottom:4px}
+  .demo-col .hint{color:var(--muted);font-weight:600;font-size:.9rem;margin-bottom:14px}
+  .slot{
+    width:100%;display:flex;gap:10px;align-items:center;text-align:left;font:inherit;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface-2);border-radius:14px;padding:11px 14px;margin-bottom:8px;color:var(--ink);
+  }
+  .slot:hover{border-color:var(--brand)}
+  .slot .time{font-weight:800;width:56px;flex:none}
+  .slot .who{flex:1;min-width:0}
+  .slot .who b{display:block;font-size:.96rem}
+  .slot .who span{color:var(--muted);font-size:.83rem;font-weight:600}
+  .slot.free{border-style:dashed;background:transparent;color:var(--muted)}
+  .slot.free .who b{color:var(--brand);font-weight:800}
+  .slot.noshow{opacity:.65}
+  .demo-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .demo-actions .btn{flex:1 1 150px}
+  .book-form{background:var(--surface-2);border:1px solid var(--brand);border-radius:16px;padding:16px;margin:6px 0 14px}
+  .book-form h4{margin:0 0 10px;font-size:1rem}
+  .book-form .row{display:flex;gap:10px;flex-wrap:wrap}
+  .book-form input,.book-form select{flex:1 1 150px}
+  .field label{display:block;font-weight:800;font-size:.88rem;margin-bottom:6px}
+  input[type="text"],input[type="email"],input[type="tel"],select,textarea{
+    font:inherit;font-weight:600;color:var(--ink);background:var(--surface);
+    border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;width:100%;
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+  .wa-panel{background:var(--wa);border-radius:16px;padding:14px;min-height:300px}
+  .wa-msg{background:var(--wa-bubble);border-radius:12px;border-top-left-radius:2px;padding:10px 12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:.92rem}
+  .wa-msg .from{font-weight:800;font-size:.8rem;color:var(--good);margin-bottom:2px}
+  .wa-msg .when{color:var(--muted);font-size:.75rem;font-weight:700;text-align:right;margin-top:4px}
+  .wa-empty{color:var(--muted);font-weight:600;font-size:.92rem;padding:8px 2px}
+  .demo-log{font-size:.88rem;color:var(--muted);font-weight:600;margin-top:12px;min-height:1.4em}
+
+  /* ---------- Pricing ---------- */
+  .price-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:start;margin-top:36px}
+  .price-card{background:var(--ink);color:var(--bg);border-radius:26px;padding:34px;box-shadow:var(--shadow)}
+  .price-card .plan{font-weight:800;font-size:1rem;opacity:.8}
+  .price-card .amount{font-family:"Bricolage Grotesque",sans-serif;font-size:4rem;font-weight:800;line-height:1;margin:10px 0 2px}
+  .price-card .amount small{font-size:1.2rem;font-weight:700;opacity:.75}
+  .price-card .trial{display:inline-block;background:var(--accent);color:#231600;font-weight:800;border-radius:999px;padding:6px 14px;font-size:.9rem;margin:12px 0 18px}
+  .price-card ul{list-style:none;margin:0 0 24px;padding:0}
+  .price-card ul li{padding:7px 0 7px 30px;position:relative;font-weight:600}
+  .price-card ul li::before{content:"";position:absolute;left:0;top:9px;width:19px;height:19px;border-radius:50%;background:rgba(255,255,255,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb020' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+  .price-card .btn{width:100%;background:var(--accent);color:#231600;box-shadow:none}
+  .price-card .btn:hover{background:#ffc14d}
+  .price-card .fineprint{margin-top:14px;font-size:.88rem;opacity:.75;font-weight:600;text-align:center}
+  .compare{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:28px}
+  .compare h3{font-size:1.3rem;font-weight:800;margin-bottom:6px}
+  .compare p.lead{color:var(--ink-soft);font-weight:500;margin-bottom:18px}
+  .compare table{width:100%;border-collapse:collapse;font-size:.95rem}
+  .compare th,.compare td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  .compare th{font-size:.82rem;color:var(--muted)}
+  .compare td:first-child{font-weight:800}
+  .compare .us{color:var(--brand-deep);font-weight:800}
+  @media (prefers-color-scheme: dark){ .compare .us{color:var(--brand)} }
+  .compare tr:last-child td{border-bottom:none}
+  .compare .note{color:var(--muted);font-size:.85rem;font-weight:600;margin-top:14px}
+
+  /* ---------- Join ---------- */
+  .join-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .join-form{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-sm);padding:28px}
+  .join-form .field{margin-bottom:16px}
+  .join-form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .next-steps{list-style:none;margin:22px 0 0;padding:0;counter-reset:step}
+  .next-steps li{position:relative;padding:0 0 20px 52px;font-weight:600;color:var(--ink-soft)}
+  .next-steps li::before{
+    counter-increment:step;content:counter(step);position:absolute;left:0;top:-2px;
+    width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-family:"Bricolage Grotesque",sans-serif;
+  }
+  .next-steps li b{color:var(--ink);display:block;font-size:1.02rem}
+  .form-done{background:var(--good-bg);border:1px solid var(--good);border-radius:16px;padding:18px;margin-top:18px}
+  .form-done h4{margin:0 0 6px;color:var(--good)}
+  .form-done p{font-weight:600;color:var(--ink-soft);font-size:.95rem}
+  .form-done .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .err{color:#c22f2f;font-weight:700;font-size:.9rem;margin-top:10px;min-height:1.2em}
+  @media (prefers-color-scheme: dark){ .err{color:#ff8a8a} }
+
+  /* FAQ */
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:4px 20px}
+  .faq summary{font-weight:800;cursor:pointer;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.4rem;color:var(--brand);font-weight:800}
+  .faq details[open ] summary::after{content:"–"}
+  .faq details p{color:var(--ink-soft);font-weight:500;padding:0 0 16px}
+
+  footer.site{border-top:1px solid var(--line);background:var(--surface);padding:34px 0 44px;margin-top:10px}
+  footer.site .foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+  footer.site p{color:var(--muted);font-weight:600;font-size:.92rem}
+  footer.site nav{display:flex;gap:4px;flex-wrap:wrap}
+  footer.site nav a{color:var(--ink-soft);text-decoration:none;font-weight:700;padding:10px 10px;min-height:44px;display:inline-flex;align-items:center}
+
+  .price-grid>*,.hero-grid>*,.join-grid>*,.duo>*,.feature>*{min-width:0}
+  .compare table{word-break:break-word}
+  @media (max-width:900px){
+    .hero-grid,.feature,.duo,.price-grid,.join-grid,.demo-grid{grid-template-columns:minmax(0,1fr)}
+    .price-card{padding:26px 22px}
+    .price-card .amount{font-size:clamp(2.8rem,13vw,4rem)}
+    .feature.flip .f-visual{order:0}
+    .steps{grid-template-columns:1fr}
+    .demo-col + .demo-col{border-left:none;border-top:1px solid var(--line)}
+    .nav nav{display:none}
+    .nav .cta{margin-left:auto}
+    .hero{padding-top:36px}
+    section.block{padding:46px 0}
+  }
+
+  /* ---------- Screens (demo screenshots) ---------- */
+  .screens-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px}
+  .shot{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-sm);overflow:hidden}
+  .shot-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+  .shot-head .dot3{display:flex;gap:6px}
+  .shot-head .dot3 i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+  .shot-head b{font-size:.98rem}
+  .shot-head>span:last-child{color:var(--muted);font-weight:700;font-size:.82rem;margin-left:auto}
+  .shot-body{padding:18px}
+  .shot-cap{padding:0 18px 18px;color:var(--ink-soft);font-weight:600;font-size:.95rem}
+  .shot-cap b{color:var(--ink)}
+  .cal-week{display:flex;gap:6px;margin-bottom:14px}
+  .cal-day{flex:1 1 0;text-align:center;border:1px solid var(--line);border-radius:10px;padding:6px 2px;font-size:.72rem;font-weight:800;color:var(--muted)}
+  .cal-day b{display:block;font-size:.95rem;color:var(--ink)}
+  .cal-day.today{background:var(--brand);border-color:var(--brand);color:#fff}
+  .cal-day.today b{color:#fff}
+  .cal-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cal-col h5{margin:0 0 8px;font-size:.9rem;font-weight:800;font-family:inherit}
+  .cal-slot{border-radius:10px;padding:7px 10px;margin-bottom:6px;font-size:.8rem;font-weight:700;line-height:1.35}
+  .cal-slot small{display:block;font-weight:600;opacity:.75}
+  .cal-booked{background:#e3edff;color:#0f56c9}
+  .cal-paid{background:var(--good-bg);color:var(--good)}
+  .cal-free{border:1.5px dashed var(--line);color:var(--muted);background:transparent}
+  @media (prefers-color-scheme: dark){ .cal-booked{background:#17335f;color:#8db6ff} }
+  .shot .wa-panel{min-height:0}
+  .dash-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dash-stats .stat{min-width:0}
+  @media (max-width:900px){ .screens-grid{grid-template-columns:minmax(0,1fr)} }
+
+  /* ---------- Walkthrough player ---------- */
+  .walk-shell{max-width:760px;margin:36px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+  .walk-stage{background:var(--surface-2);padding:26px 16px 20px;display:flex;justify-content:center}
+  .walk-phone{width:min(330px,88vw);background:var(--surface);border:1px solid var(--line);border-radius:34px;box-shadow:var(--shadow-sm);padding:12px 12px 16px}
+  .walk-phone .notch{width:100px;height:20px;background:var(--ink);border-radius:999px;margin:0 auto 10px;opacity:.9}
+  @media (prefers-color-scheme: dark){ .walk-phone .notch{background:#000} }
+  .walk-scene{display:none}
+  .walk-scene.active{display:block;animation:walkIn .45s ease}
+  @keyframes walkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .walk-scene h4{margin:0 0 10px;font-size:.95rem;font-weight:800}
+  .walk-scene .wlabel{font-weight:800;font-size:.8rem;color:var(--muted);margin:10px 0 6px}
+  .walk-chiprow{display:flex;gap:6px;flex-wrap:wrap}
+  .walk-chip{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:800;font-size:.82rem;color:var(--muted)}
+  .walk-chip.sel{background:var(--brand);border-color:var(--brand);color:#fff}
+  .walk-new{outline:2px solid var(--accent);outline-offset:1px}
+  .walk-caption{padding:16px 22px 4px;text-align:center;font-weight:700;font-size:1.02rem;color:var(--ink);min-height:3.4em;margin:0}
+  .walk-controls{display:flex;align-items:center;gap:12px;padding:8px 22px 20px;flex-wrap:wrap;justify-content:center}
+  .walk-dots{display:flex;gap:7px}
+  .walk-dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
+  .walk-dots i.on{background:var(--brand)}
+  .walk-steplabel{color:var(--muted);font-weight:700;font-size:.88rem}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="wordmark" href="#top" aria-label="DiaryCloud home">
+      <img class="logo" src="logo.png" alt="DiaryCloud — Booking Software" />
+    </a>
+    <nav aria-label="Main">
+      <a href="#what">What it does</a>
+      <a href="#demo">See it working</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn btn-primary btn-small cta" href="#join">Start free trial</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO / ADVERT ================= -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="price-chip"><span class="dot"></span> <strong>7 days free</strong>, then <strong>50% off your first 2 months</strong> — founding offer</span>
+        <h1>Your diary, payments and chasers — <span class="hl">handled</span>, while you do the <span class="hl-amber">actual work</span>.</h1>
+        <p class="lede">DiaryCloud is the booking system for salons, barbers and busy small businesses. Customers book themselves in, pay by card, and get reminded automatically — so your chairs stay full and the no-shows dry up.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#join">Start your 7-day free trial</a>
+          <a class="btn btn-ghost" href="#demo">▶&nbsp; See it working</a>
+        </div>
+        <p class="hero-note">Founding offer: after your free trial, pay just £24.50 a month for your first two months, then £49. No card needed for the trial. No commission. No per-staff charges. Cancel anytime.</p>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="float-card float-wa">
+          <span class="ic ic-wa">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a9d6c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </span>
+          <span>Reminder sent<small>“See you tomorrow at 10:00 👍”</small></span>
+        </div>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-head"><span class="biz">Fade &amp; Co. Barbers</span><span class="day">Today</span></div>
+          <div class="appt"><span class="time">09:00</span><span class="who"><b>Marcus — Skin fade</b><span>with Jay</span></span><span class="tag tag-paid">Paid £18</span></div>
+          <div class="appt"><span class="time">10:00</span><span class="who"><b>Priya — Cut &amp; finish</b><span>with Sam</span></span><span class="tag tag-booked">Booked</span></div>
+          <div class="appt"><span class="time">11:30</span><span class="who"><b>Free slot</b><span>Tap to book online</span></span><span class="tag tag-free">Open</span></div>
+          <div class="appt"><span class="time">13:00</span><span class="who"><b>Tom — Beard trim</b><span>with Jay</span></span><span class="tag tag-paid">Paid £12</span></div>
+          <div class="appt"><span class="time">14:30</span><span class="who"><b>Leanne — Colour</b><span>with Sam</span></span><span class="tag tag-booked">Booked</span></div>
+          <div class="phone-foot"><span>Today’s takings</span><span>£55.00</span></div>
+        </div>
+        <div class="float-card float-pay">
+          <span class="ic ic-pay">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b97a06" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          </span>
+          <span>Card payment taken<small>£18.00 — straight to your bank</small></span>
+        </div>
+      </div>
+    </div>
+    <div class="trust">
+      <div class="wrap">
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a9d6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Flat £49 a month</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a9d6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No commission, ever</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a9d6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No per-staff charges</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a9d6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Your customers stay yours</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0a9d6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Set up for you, free</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= WALKTHROUGH ================= -->
+  <section class="block" id="watch" style="padding-top:44px">
+    <div class="wrap">
+      <h2>Watch a booking happen — start to finish</h2>
+      <p class="sub">Thirty seconds in the life of one booking at our example shop, Fade &amp; Co. Barbers — from the customer tapping “book” to the money heading to the bank. It’s the same flow you can try yourself in the live demo further down this page.</p>
+
+      <div class="walk-shell">
+        <div class="walk-stage">
+          <div class="walk-phone" aria-hidden="true">
+            <div class="notch"></div>
+
+            <div class="walk-scene active" data-scene="1">
+              <h4>Fade &amp; Co. Barbers — Book online</h4>
+              <p class="wlabel">CHOOSE A SERVICE</p>
+              <div class="walk-chiprow">
+                <span class="walk-chip sel">Skin fade — £18</span>
+                <span class="walk-chip">Cut &amp; finish — £24</span>
+                <span class="walk-chip">Beard trim — £12</span>
+              </div>
+              <p class="wlabel">CHOOSE A TIME — SATURDAY</p>
+              <div class="walk-chiprow">
+                <span class="walk-chip">09:00</span>
+                <span class="walk-chip">10:00</span>
+                <span class="walk-chip sel">11:30</span>
+                <span class="walk-chip">13:00</span>
+                <span class="walk-chip">14:30</span>
+              </div>
+              <span class="btn btn-primary" style="display:flex;width:100%;margin-top:14px">Book now — Skin fade, Sat 11:30</span>
+            </div>
+
+            <div class="walk-scene" data-scene="2">
+              <h4>Your diary — Saturday</h4>
+              <div class="appt"><span class="time">09:00</span><span class="who"><b>Tom — Beard trim</b><span>with Jay</span></span><span class="tag tag-booked">Booked</span></div>
+              <div class="appt"><span class="time">10:00</span><span class="who"><b>Priya — Cut &amp; finish</b><span>with Sam</span></span><span class="tag tag-booked">Booked</span></div>
+              <div class="appt walk-new"><span class="time">11:30</span><span class="who"><b>Marcus — Skin fade</b><span>with Jay</span></span><span class="tag tag-booked">Just booked</span></div>
+              <div class="appt"><span class="time">13:00</span><span class="who"><b>Leanne — Cut &amp; finish</b><span>with Sam</span></span><span class="tag tag-booked">Booked</span></div>
+              <div class="phone-foot"><span>Saturday’s chairs</span><span>Filling up</span></div>
+            </div>
+
+            <div class="walk-scene" data-scene="3">
+              <h4>The customer’s phone</h4>
+              <div class="wa-panel" style="min-height:0">
+                <div class="wa-msg">
+                  <div class="from">Fade &amp; Co. Barbers · via DiaryCloud</div>
+                  <div>Hi Marcus! You’re booked in at Fade &amp; Co. — Skin fade on Saturday at 11:30 with Jay. We’ll send a reminder the day before. Need to rearrange? Just reply to this message.</div>
+                  <div class="when">now ✓✓</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="walk-scene" data-scene="4">
+              <h4>The customer’s phone — Friday</h4>
+              <div class="wa-panel" style="min-height:0">
+                <div class="wa-msg" style="opacity:.65">
+                  <div class="from">Fade &amp; Co. Barbers · via DiaryCloud</div>
+                  <div>Hi Marcus! You’re booked in at Fade &amp; Co. — Skin fade on Saturday at 11:30 with Jay.</div>
+                  <div class="when">Sat ✓✓</div>
+                </div>
+                <div class="wa-msg">
+                  <div class="from">Fade &amp; Co. Barbers · via DiaryCloud</div>
+                  <div>Hi Marcus, a quick reminder from Fade &amp; Co. — your skin fade is tomorrow at 11:30 with Jay. Running late or need to move it? Just reply here.</div>
+                  <div class="when">now ✓✓</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="walk-scene" data-scene="5">
+              <h4>Payment — Fade &amp; Co. Barbers</h4>
+              <div class="mini-row"><span>Skin fade — Marcus<small>Card · paid online</small></span><span class="amt">£18.00</span></div>
+              <div style="background:var(--good-bg);border:1px solid var(--good);border-radius:12px;padding:12px 14px;font-weight:700;color:var(--ink-soft);margin-top:12px">✓ Paid by card — £18.00 on its way to your bank via Stripe. Receipt sent to Marcus automatically.</div>
+            </div>
+
+          </div>
+        </div>
+        <p class="walk-caption" id="walkCaption" role="status" aria-live="polite">Your customer books themselves in — skin fade, Saturday 11:30, straight from your booking page. No phone call, no paper diary.</p>
+        <div class="walk-controls">
+          <button class="btn btn-primary btn-small" id="walkPlay" type="button">⏸ Pause</button>
+          <button class="btn btn-ghost btn-small" id="walkRestart" type="button">↺ Watch again</button>
+          <span class="walk-dots" id="walkDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span>
+          <span class="walk-steplabel" id="walkStepLabel">Step 1 of 5</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHAT IT DOES ================= -->
+  <section class="block" id="what" style="padding-top:20px">
+    <div class="wrap">
+      <h2>Everything a paper diary can’t do — in one place</h2>
+      <p class="sub">DiaryCloud lives in the cloud, so it works on your phone, your tablet and your computer. Nothing to install, nothing to update, no book getting lost down the back of the till.</p>
+
+      <div class="feature">
+        <div>
+          <h3>📅 A diary that fills itself</h3>
+          <p>Your customers book their own appointments from your booking page, day or night. You see the whole week at a glance, for every member of the team, from anywhere.</p>
+          <ul>
+            <li>Online booking page with your name, services and prices</li>
+            <li>Every staff member’s column side by side</li>
+            <li>Works on any phone or computer — nothing to install</li>
+            <li>Gaps get offered to your waiting list automatically</li>
+          </ul>
+        </div>
+        <div class="f-visual" aria-hidden="true">
+          <div class="mini-row"><span>Mon 9:00 <small>Marcus — Skin fade</small></span><span class="tag tag-paid">Booked</span></div>
+          <div class="mini-row"><span>Mon 10:00 <small>Priya — Cut &amp; finish</small></span><span class="tag tag-paid">Booked</span></div>
+          <div class="mini-row"><span>Mon 11:30 <small>Waiting list: 2 people</small></span><span class="tag tag-booked">Offered</span></div>
+          <div class="mini-row"><span>Tue 9:30 <small>New online booking</small></span><span class="tag tag-paid">Just in</span></div>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <div>
+          <h3>💳 Payments without the awkward bit</h3>
+          <p>Take card payments and deposits when customers book, so a no-show no longer means an empty chair and an empty pocket. Money goes through Stripe, straight into your bank.</p>
+          <ul>
+            <li>Card payments and deposits at the point of booking</li>
+            <li>Paid securely by Stripe — money lands in your bank account</li>
+            <li>Automatic receipts for your customers — and a proper invoice whenever you need one</li>
+            <li>See the day’s takings at a glance</li>
+          </ul>
+        </div>
+        <div class="f-visual" aria-hidden="true">
+          <div class="mini-row"><span>Skin fade — Marcus<small>Card · paid online</small></span><span class="amt">£18.00</span></div>
+          <div class="mini-row"><span>Colour deposit — Leanne<small>Card · paid online</small></span><span class="amt">£25.00</span></div>
+          <div class="mini-row"><span>Beard trim — Tom<small>Card · paid online</small></span><span class="amt">£12.00</span></div>
+          <div class="mini-row"><span><b>Total of the payments above</b></span><span class="amt">£55.00</span></div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>🔔 Chasers that run themselves</h3>
+          <p>The follow-ups nobody has time for, done automatically. Reminders before appointments, a polite nudge after a no-show, and a chase when a payment is still owed — all in your business’s name.</p>
+          <ul>
+            <li>Appointment reminders the day before, by text message</li>
+            <li>No-show follow-ups with a rebooking link</li>
+            <li>Late-payment chasers that stay polite but firm</li>
+            <li>You see every message that goes out</li>
+          </ul>
+        </div>
+        <div class="f-visual" aria-hidden="true">
+          <div class="chaser-step"><span class="n">1</span><span><b>Day before</b><span>“Hi Priya, reminder: Cut &amp; finish tomorrow at 10:00. Reply to rearrange.”</span></span></div>
+          <div class="chaser-step"><span class="n">2</span><span><b>If they miss it</b><span>“Sorry we missed you today — tap here to rebook.”</span></span></div>
+          <div class="chaser-step"><span class="n">3</span><span><b>If a payment’s owed</b><span>“Just a nudge — £25 is still outstanding. Tap to pay.”</span></span></div>
+        </div>
+      </div>
+
+      <div class="duo" style="margin-top:44px">
+        <div class="panel panel-manager">
+          <h3>You get a manager, not a manual</h3>
+          <p>DiaryCloud is a managed service. Your DiaryCloud manager sets everything up for you — your services, prices, staff and opening hours — and stays on hand for setup help, changes and day-to-day support. You never have to wrestle with settings screens alone.</p>
+          <p style="margin-top:12px">And getting hold of your manager is as simple as messaging a person — because that’s exactly what it is. <strong>WhatsApp or text your manager straight from your phone</strong>, the way you’d message anyone: “Block out Friday, I’m off.” “Put the skin fade up to £20.” “There’s a new starter joining Monday.” It gets done for you, and confirmed back by message. No settings screens to learn, no support tickets, no hanging on hold.</p>
+          <p class="sig">“Tell us how your business runs. We’ll build your diary around it.”</p>
+          <p style="margin-top:12px">Prefer to read it all first? <a href="diarycloud-user-guide.pdf" download><strong>Download the full user guide (PDF)</strong></a> — every screen and feature, in plain English.</p>
+        </div>
+        <div class="panel">
+          <h3>🔒 Your customers’ details stay theirs — and yours</h3>
+          <p>Your business stays in control of its own customer information. Bookings and contact details live between you and your customers:</p>
+          <ul>
+            <li>Your DiaryCloud manager never sees customers’ full phone numbers or home addresses</li>
+            <li>We don’t sell, share or market to your customer list</li>
+            <li>No pushing your clients towards other businesses — ever</li>
+            <li>Leave anytime and your customer list leaves with you</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREENS ================= -->
+  <section class="block" id="screens" style="padding-top:20px">
+    <div class="wrap">
+      <h2>Every screen, doing its job</h2>
+      <p class="sub">These are the actual screens from the live demo further down this page, shown with our example shop — Fade &amp; Co. Barbers. The calendar, the money, the messages and the day at a glance: one system, and all of it updates itself.</p>
+
+      <div class="screens-grid">
+
+        <div class="shot">
+          <div class="shot-head"><span class="dot3"><i></i><i></i><i></i></span><b>Calendar</b><span>Week view</span></div>
+          <div class="shot-body" aria-hidden="true">
+            <div class="cal-week">
+              <span class="cal-day">Mon<b>4</b></span>
+              <span class="cal-day">Tue<b>5</b></span>
+              <span class="cal-day">Wed<b>6</b></span>
+              <span class="cal-day">Thu<b>7</b></span>
+              <span class="cal-day">Fri<b>8</b></span>
+              <span class="cal-day today">Sat<b>9</b></span>
+              <span class="cal-day">Sun<b>10</b></span>
+            </div>
+            <div class="cal-cols">
+              <div class="cal-col">
+                <h5>Jay</h5>
+                <div class="cal-slot cal-paid">09:00 · Marcus — Skin fade<small>Paid £18</small></div>
+                <div class="cal-slot cal-free">11:30 · Free slot<small>Tap to book</small></div>
+                <div class="cal-slot cal-paid">13:00 · Tom — Beard trim<small>Paid £12</small></div>
+                <div class="cal-slot cal-free">15:00 · Free slot<small>Tap to book</small></div>
+              </div>
+              <div class="cal-col">
+                <h5>Sam</h5>
+                <div class="cal-slot cal-free">09:30 · Free slot<small>Tap to book</small></div>
+                <div class="cal-slot cal-booked">10:00 · Priya — Cut &amp; finish<small>Booked</small></div>
+                <div class="cal-slot cal-free">12:00 · Free slot<small>Tap to book</small></div>
+                <div class="cal-slot cal-booked">14:30 · Leanne — Cut &amp; finish<small>Booked</small></div>
+              </div>
+            </div>
+          </div>
+          <p class="shot-cap"><b>The week at a glance.</b> Every team member’s column side by side — booked, paid and free slots in different colours, so the gaps jump out at you.</p>
+        </div>
+
+        <div class="shot">
+          <div class="shot-head"><span class="dot3"><i></i><i></i><i></i></span><b>Payments</b><span>Today</span></div>
+          <div class="shot-body" aria-hidden="true">
+            <div class="mini-row"><span>Skin fade — Marcus<small>Card · paid online</small></span><span class="amt">£18.00</span></div>
+            <div class="mini-row"><span>Beard trim — Tom<small>Card · paid online</small></span><span class="amt">£12.00</span></div>
+            <div class="mini-row"><span>Colour deposit — Leanne<small>Card · paid online</small></span><span class="amt">£25.00</span></div>
+            <div class="mini-row"><span><b>Total taken today</b></span><span class="amt">£55.00</span></div>
+          </div>
+          <p class="shot-cap"><b>The money, sorted.</b> Card payments and deposits taken at the point of booking, landing in your bank via Stripe — and the day’s takings added up for you.</p>
+        </div>
+
+        <div class="shot">
+          <div class="shot-head"><span class="dot3"><i></i><i></i><i></i></span><b>Messages</b><span>WhatsApp &amp; text</span></div>
+          <div class="shot-body" aria-hidden="true">
+            <div class="wa-panel">
+              <div class="wa-msg">
+                <div class="from">Fade &amp; Co. Barbers · via DiaryCloud</div>
+                <div>Hi Marcus! You’re booked in at Fade &amp; Co. — Skin fade on Saturday at 11:30 with Jay. We’ll send a reminder the day before. Need to rearrange? Just reply to this message.</div>
+                <div class="when">09:12 ✓✓</div>
+              </div>
+              <div class="wa-msg">
+                <div class="from">Fade &amp; Co. Barbers · via DiaryCloud</div>
+                <div>Hi Priya, a quick reminder from Fade &amp; Co. — your cut &amp; finish is tomorrow at 10:00 with Sam. Running late or need to move it? Just reply here.</div>
+                <div class="when">18:04 ✓✓</div>
+              </div>
+            </div>
+          </div>
+          <p class="shot-cap"><b>Messages that send themselves.</b> Confirmations, day-before reminders and chasers go out in your business’s name — and customers just reply, like it’s you.</p>
+        </div>
+
+        <div class="shot">
+          <div class="shot-head"><span class="dot3"><i></i><i></i><i></i></span><b>Today</b><span>Dashboard</span></div>
+          <div class="shot-body" aria-hidden="true">
+            <div class="dash-stats">
+              <div class="stat"><b>4</b><span>Bookings today</span></div>
+              <div class="stat"><b>£55.00</b><span>Taken in payments</span></div>
+              <div class="stat"><b>6</b><span>Messages sent</span></div>
+              <div class="stat"><b>1</b><span>No-shows chased</span></div>
+            </div>
+            <div class="mini-row" style="margin-top:10px"><span>11:30 free slot<small>Offered to your waiting list — 2 people</small></span><span class="tag tag-booked">Offered</span></div>
+          </div>
+          <p class="shot-cap"><b>The day at a glance.</b> Bookings, takings and messages — the numbers you actually check, on the first screen you open.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIVE DEMO ================= -->
+  <section class="block" id="demo" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <h2>See it working — try the live demo</h2>
+      <p class="sub">This is a working taster of DiaryCloud running a barber shop’s day. Tap a free slot to book it, send the reminders, take a payment, and watch the customer’s phone on the right. Nothing here is real — it’s a demo, so no card is ever charged.</p>
+
+      <div class="demo-shell" style="margin-top:32px">
+        <div class="demo-top">
+          <div>
+            <div class="biz-name">Fade &amp; Co. Barbers</div>
+            <div class="biz-sub">Demo diary · Today · Team: Jay &amp; Sam</div>
+          </div>
+          <button class="btn btn-ghost btn-small" id="demoReset" type="button">↺ Reset the demo</button>
+        </div>
+
+        <div class="demo-stats" role="status" aria-live="polite">
+          <div class="stat"><b id="statBookings">4</b><span>Bookings today</span></div>
+          <div class="stat"><b id="statTaken">£55.00</b><span>Taken in payments</span></div>
+          <div class="stat"><b id="statReminders">0</b><span>Messages sent</span></div>
+          <div class="stat"><b id="statChased">0</b><span>No-shows chased</span></div>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo-col">
+            <h3>Today’s diary</h3>
+            <p class="hint">Tap a free slot to book it in, just like a customer would online.</p>
+            <div id="slotList"></div>
+
+            <div class="book-form" id="bookForm" hidden>
+              <h4 id="bookFormTitle">Book this slot</h4>
+              <div class="row">
+                <div class="field" style="flex:1 1 150px">
+                  <label for="bkName">Customer name</label>
+                  <input type="text" id="bkName" placeholder="e.g. Alex" autocomplete="off" />
+                </div>
+                <div class="field" style="flex:1 1 150px">
+                  <label for="bkService">Service</label>
+                  <select id="bkService">
+                    <option value="Skin fade|18">Skin fade — £18</option>
+                    <option value="Cut &amp; finish|24">Cut &amp; finish — £24</option>
+                    <option value="Beard trim|12">Beard trim — £12</option>
+                    <option value="Kids cut|14">Kids cut — £14</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row" style="margin-top:12px">
+                <button class="btn btn-primary btn-small" id="bkConfirm" type="button">Confirm booking</button>
+                <button class="btn btn-ghost btn-small" id="bkCancel" type="button">Cancel</button>
+              </div>
+            </div>
+
+            <div class="demo-actions">
+              <button class="btn btn-dark" id="actRemind" type="button">Send tomorrow’s reminders</button>
+              <button class="btn btn-dark" id="actPay" type="button">Take a card payment</button>
+              <button class="btn btn-dark" id="actNoShow" type="button">Mark a no-show</button>
+              <button class="btn btn-dark" id="actChase" type="button">Run morning chasers</button>
+            </div>
+            <p class="demo-log" id="demoLog" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="demo-col">
+            <h3>The customer’s phone</h3>
+            <p class="hint">Every booking, reminder and chaser lands here automatically.</p>
+            <div class="wa-panel" id="waPanel">
+              <p class="wa-empty" id="waEmpty">No messages yet — book a slot or send the reminders and watch this fill up.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS / PRICING ================= -->
+  <section class="block" id="pricing">
+    <div class="wrap">
+      <h2>One price. Everything included.</h2>
+      <p class="sub">No tiers, no add-ons, no nasty surprises. Start free for 7 days — if it doesn’t earn its keep, don’t pay a penny. Join now as a founding member and your first two months are half price.</p>
+
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Request to join</h3><p>Fill in the short form below. Your DiaryCloud manager gets in touch and sets your diary up for you.</p></div>
+        <div class="step"><div class="num">2</div><h3>Try it free for 7 days</h3><p>Your booking page goes live and your access to the full site lands in your inbox. Real bookings, real reminders, no card needed.</p></div>
+        <div class="step"><div class="num">3</div><h3>Then half price for two months</h3><p>When your trial ends, your manager emails you a secure Stripe payment link. Under the founding offer you pay £24.50 a month for your first two months, then the standard £49 a month. The moment it’s paid, your full access continues without a break — and you can cancel anytime.</p></div>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="plan">DIARYCLOUD — EVERYTHING IN</div>
+          <div class="amount">£24.50<small> /month</small></div>
+          <span class="trial">Founding offer — 50% off your first 2 months</span>
+          <p style="font-weight:700;opacity:.85;margin:0 0 16px">First 7 days free, then £24.50 a month for two months, then £49 a month.</p>
+          <ul>
+            <li>Unlimited bookings &amp; customers</li>
+            <li>Every staff member included — no per-person fees</li>
+            <li>Online booking page &amp; cloud diary</li>
+            <li>Card payments &amp; deposits via Stripe</li>
+            <li>Invoices &amp; receipts for your customers</li>
+            <li>Automatic reminders, no-show &amp; payment chasers</li>
+            <li>Managed setup and ongoing support</li>
+            <li>Your customer data stays yours</li>
+          </ul>
+          <a class="btn" href="#join">Start your 7-day free trial</a>
+          <p class="fineprint">No card needed for the trial · Founding offer applied automatically · Cancel anytime · No contract</p>
+        </div>
+
+        <div class="compare">
+          <h3>How that stacks up</h3>
+          <p class="lead">The big booking platforms look cheap at first glance — until the extras land. Here’s the honest picture:</p>
+          <table>
+            <thead>
+              <tr><th scope="col">What you pay</th><th scope="col">DiaryCloud</th><th scope="col">The big platforms</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Monthly price</td><td class="us">£49 flat — £24.50 for your first two months with the founding offer</td><td>Varies — often priced per team member, so it climbs as you grow</td></tr>
+              <tr><td>Commission on new clients</td><td class="us">£0 — none, ever</td><td>Fresha takes a one-off 20% commission on new clients it sends you</td></tr>
+              <tr><td>Per-staff charges</td><td class="us">None — whole team included</td><td>Booksy-style pricing charges per team member</td></tr>
+              <tr><td>Your customer list</td><td class="us">Yours — we never see full phone numbers or addresses, and never market to your clients</td><td>Your clients sit on their marketplace, where rival businesses get promoted too</td></tr>
+              <tr><td>Setup &amp; support</td><td class="us">Done for you by your DiaryCloud manager</td><td>Help centres and DIY setup</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Competitor details reflect their published pricing models — per-team-member pricing and new-client commission — rather than a single headline price, because theirs changes with team size and where each client came from.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= JOIN ================= -->
+  <section class="block" id="join" style="background:var(--bg-soft);border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="join-grid">
+        <div>
+          <h2>Request to join DiaryCloud</h2>
+          <p class="sub" style="margin-bottom:0">Tell us about your business and your DiaryCloud manager will take it from there.</p>
+          <ol class="next-steps">
+            <li><b>Send your request</b>The form opens a ready-written email in your own email app — just press send. Nothing is stored on this page.</li>
+            <li><b>Your manager sets you up</b>We build your diary, services and booking page, then email you your access to the full site to start your 7-day free trial.</li>
+            <li><b>Pay securely when the trial ends</b>Your manager emails you a secure Stripe payment link — £24.50 a month for your first two months under the founding offer, then £49 a month. Stripe handles the card payment and pays out to our bank — bank details are only ever entered on Stripe’s own secure pages, never shared in an email or chat.</li>
+          </ol>
+        </div>
+
+        <form class="join-form" id="joinForm" novalidate>
+          <div class="two">
+            <div class="field">
+              <label for="jBiz">Business name *</label>
+              <input type="text" id="jBiz" autocomplete="organization" placeholder="e.g. Fade &amp; Co. Barbers" />
+            </div>
+            <div class="field">
+              <label for="jTrade">Type of business</label>
+              <select id="jTrade">
+                <option>Barber shop</option>
+                <option>Hair salon</option>
+                <option>Beauty / nails</option>
+                <option>Tattoo / piercing</option>
+                <option>Physio / clinic</option>
+                <option>Trades / services</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="jName">Your name *</label>
+              <input type="text" id="jName" autocomplete="name" placeholder="Your full name" />
+            </div>
+            <div class="field">
+              <label for="jStaff">Team size</label>
+              <select id="jStaff">
+                <option>Just me</option>
+                <option>2–3 people</option>
+                <option>4–6 people</option>
+                <option>7+ people</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="jEmail">Email address *</label>
+            <input type="email" id="jEmail" autocomplete="email" placeholder="you@yourbusiness.co.uk" />
+          </div>
+          <div class="field">
+            <label for="jPhone">Phone (optional)</label>
+            <input type="tel" id="jPhone" autocomplete="tel" placeholder="Best number for setup calls" />
+          </div>
+          <div class="field">
+            <label for="jMsg">Anything we should know? (optional)</label>
+            <textarea id="jMsg" rows="3" placeholder="e.g. We take walk-ins too, and we’re closed Mondays"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Send my request to join</button>
+          <p style="text-align:center;margin-top:10px;font-size:14px">Prefer to email us yourself? Write to <a href="mailto:hello@diarycloud.co.uk">hello@diarycloud.co.uk</a></p>
+          <p class="err" id="formErr" role="alert"></p>
+          <div class="form-done" id="formDone" hidden>
+            <h4>Your request is ready to send ✅</h4>
+            <p id="formDoneText">Your email app should have opened with your request written out and addressed to <strong>hello@diarycloud.co.uk</strong> — just press send there. If it didn’t open, your request is written out below: copy it and email it to <strong>hello@diarycloud.co.uk</strong> from your usual email app.</p>
+            <pre id="reqText" style="white-space:pre-wrap;background:#fff;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:13px;text-align:left"></pre>
+            <div class="row">
+              <button class="btn btn-dark btn-small" type="button" id="copyReq">Copy my request</button>
+              <button class="btn btn-ghost btn-small" type="button" id="againReq">Open the email again</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="block faq" id="faq" style="padding-top:46px">
+    <div class="wrap">
+      <h2 style="margin-bottom:26px">Straight answers</h2>
+      <details>
+        <summary>How does the 7-day free trial work?</summary>
+        <p>Request to join and your manager sets your diary up and emails you access to the full site. You get the complete service free for 7 days — real bookings, payments and chasers. No card is taken up front. If you carry on, the founding offer makes your first two months £24.50 a month, then it’s £49 a month; if not, it simply stops.</p>
+      </details>
+      <details>
+        <summary>What happens when I subscribe?</summary>
+        <p>When your 7-day trial ends, your DiaryCloud manager emails you a secure Stripe payment link for your subscription. Under the founding offer, the first two months are £24.50 a month — half the standard £49 — and then it’s £49 a month. As soon as it’s paid, your full-site access continues without a break, and it renews monthly until you cancel.</p>
+      </details>
+      <details>
+        <summary>How does the founding offer work?</summary>
+        <p>Join now and, after your 7-day free trial, you pay £24.50 a month for your first two months — 50% off the standard £49. From month three it’s the usual £49 a month, still with no commission and no per-staff charges. The offer is applied automatically when you subscribe; there’s no code to enter.</p>
+      </details>
+      <details>
+        <summary>Are there really no commission or per-staff charges?</summary>
+        <p>Really. £49 covers your whole business — every staff member, every booking, every customer. We never take a cut of your takings and never charge extra as your team grows.</p>
+      </details>
+      <details>
+        <summary>Who can see my customers’ details?</summary>
+        <p>Your business stays in control of its customer information. Details stay between you and your customers — your DiaryCloud manager does not see customers’ full phone numbers or home addresses, and we never sell or share your customer list.</p>
+      </details>
+      <details>
+        <summary>Do I need to install anything?</summary>
+        <p>No. DiaryCloud is cloud-based — you log in from any phone, tablet or computer and your diary is just there. Your customers book from a simple web page; they don’t need an app either.</p>
+      </details>
+      <details>
+        <summary>Can I cancel?</summary>
+        <p>Anytime. There’s no contract and no cancellation fee, and your customer list leaves with you.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <p><strong style="color:var(--ink)">DiaryCloud</strong> · diarycloud.co.uk · Bookings, payments &amp; chasers for small businesses.<br />7-day free trial, then 50% off your first two months (£24.50 a month), then £49 a month. No commission. No per-staff charges.</p>
+    <nav aria-label="Footer">
+      <a href="#what">What it does</a>
+      <a href="#demo">See it working</a>
+      <a href="#pricing">Pricing</a>
+      <a href="diarycloud-user-guide.pdf" download>User guide (PDF)</a>
+      <a href="#join">Join</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= LIVE DEMO ================= */
+  var SERVICES = { "Skin fade":18, "Cut & finish":24, "Beard trim":12, "Kids cut":14 };
+
+  var initialSlots = [
+    { time:"09:00", name:"Marcus", service:"Skin fade", staff:"Jay", status:"paid" },
+    { time:"10:00", name:"Priya", service:"Cut & finish", staff:"Sam", status:"booked" },
+    { time:"11:30", name:null, service:null, staff:"Jay", status:"free" },
+    { time:"13:00", name:"Tom", service:"Beard trim", staff:"Jay", status:"paid" },
+    { time:"14:30", name:"Leanne", service:"Cut & finish", staff:"Sam", status:"booked" },
+    { time:"16:00", name:null, service:null, staff:"Sam", status:"free" }
+  ];
+
+  var slots, messagesSent, chased, remindedDone;
+  var slotList = document.getElementById("slotList");
+  var waPanel = document.getElementById("waPanel");
+  var demoLog = document.getElementById("demoLog");
+  var bookForm = document.getElementById("bookForm");
+  var pendingSlot = null;
+
+  function money(n){ return "£" + n.toFixed(2); }
+
+  function resetDemo(){
+    slots = initialSlots.map(function(s){ return Object.assign({}, s); });
+    messagesSent = 0; chased = 0; remindedDone = false;
+    pendingSlot = null;
+    bookForm.hidden = true;
+    waPanel.innerHTML = '<p class="wa-empty" id="waEmpty">No messages yet — book a slot or send the reminders and watch this fill up.</p>';
+    demoLog.textContent = "";
+    render();
+  }
+
+  function tagFor(s){
+    if (s.status === "paid") return '<span class="tag tag-paid">Paid ' + money(SERVICES[s.service]) + '</span>';
+    if (s.status === "booked") return '<span class="tag tag-booked">Booked</span>';
+    if (s.status === "reminded") return '<span class="tag tag-booked">Reminded ✓</span>';
+    if (s.status === "noshow") return '<span class="tag" style="background:var(--warn-bg);color:#9a6a00">No-show</span>';
+    return '<span class="tag tag-free">Open</span>';
+  }
+
+  function render(){
+    slotList.innerHTML = "";
+    slots.forEach(function(s, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "slot" + (s.status === "free" ? " free" : "") + (s.status === "noshow" ? " noshow" : "");
+      if (s.status === "free"){
+        b.innerHTML = '<span class="time">' + s.time + '</span><span class="who"><b>+ Book this slot</b><span>with ' + s.staff + ' · free</span></span>' + tagFor(s);
+        b.addEventListener("click", function(){ openBook(i); });
+      } else {
+        b.innerHTML = '<span class="time">' + s.time + '</span><span class="who"><b>' + s.name + " — " + s.service + '</b><span>with ' + s.staff + '</span></span>' + tagFor(s);
+        b.addEventListener("click", function(){
+          log(s.name + "’s " + s.time + " " + s.service.toLowerCase() + " is " + (s.status === "paid" ? "booked and paid." : s.status === "noshow" ? "marked as a no-show." : "booked — use the buttons below to run reminders, payments and chasers."));
+        });
+      }
+      slotList.appendChild(b);
+    });
+
+    var bookings = slots.filter(function(s){ return s.status !== "free"; }).length;
+    var taken = slots.reduce(function(sum, s){ return sum + (s.status === "paid" ? SERVICES[s.service] : 0); }, 0);
+    document.getElementById("statBookings").textContent = bookings;
+    document.getElementById("statTaken").textContent = money(taken);
+    document.getElementById("statReminders").textContent = messagesSent;
+    document.getElementById("statChased").textContent = chased;
+  }
+
+  function log(msg){ demoLog.textContent = msg; }
+
+  function wa(text){
+    var empty = document.getElementById("waEmpty");
+    if (empty) empty.remove();
+    var d = document.createElement("div");
+    d.className = "wa-msg";
+    d.innerHTML = '<div class="from">Fade &amp; Co. Barbers · via DiaryCloud</div><div></div><div class="when">now ✓✓</div>';
+    d.children[1].textContent = text;
+    waPanel.appendChild(d);
+    messagesSent++;
+  }
+
+  function openBook(i){
+    pendingSlot = i;
+    document.getElementById("bookFormTitle").textContent = "Book the " + slots[i].time + " slot with " + slots[i].staff;
+    bookForm.hidden = false;
+    document.getElementById("bkName").focus();
+  }
+
+  document.getElementById("bkCancel").addEventListener("click", function(){
+    bookForm.hidden = true; pendingSlot = null;
+  });
+
+  document.getElementById("bkConfirm").addEventListener("click", function(){
+    if (pendingSlot === null) return;
+    var name = document.getElementById("bkName").value.trim() || "Alex";
+    var parts = document.getElementById("bkService").value.split("|");
+    var service = parts[0].replace(/&amp;/g, "&");
+    var s = slots[pendingSlot];
+    s.name = name; s.service = service; s.status = "booked";
+    wa("Hi " + name + "! You’re booked in at Fade & Co. — " + service + " today at " + s.time + " with " + s.staff + ". We’ll send a reminder the day before. Need to rearrange? Just reply to this message.");
+    log("Booked: " + name + ", " + service + " at " + s.time + ". Confirmation sent to their phone automatically.");
+    bookForm.hidden = true; pendingSlot = null;
+    document.getElementById("bkName").value = "";
+    render();
+  });
+
+  document.getElementById("actRemind").addEventListener("click", function(){
+    var targets = slots.filter(function(s){ return s.status === "booked"; });
+    if (!targets.length){ log(remindedDone ? "Reminders already sent — every unpaid booking has had one." : "No unpaid bookings to remind right now."); return; }
+    targets.forEach(function(s){
+      s.status = "reminded";
+      wa("Hi " + s.name + ", a quick reminder from Fade & Co. — your " + s.service.toLowerCase() + " is tomorrow at " + s.time + " with " + s.staff + ". Running late or need to move it? Just reply here.");
+    });
+    remindedDone = true;
+    log("Reminders sent to " + targets.length + " customer" + (targets.length === 1 ? "" : "s") + " — automatically, the day before each appointment.");
+    render();
+  });
+
+  document.getElementById("actPay").addEventListener("click", function(){
+    var s = slots.filter(function(x){ return x.status === "booked" || x.status === "reminded"; })[0];
+    if (!s){ log("Nothing left to pay — every booking is settled. In the real DiaryCloud this money lands in your bank via Stripe."); return; }
+    s.status = "paid";
+    wa("Thanks " + s.name + " — payment of " + money(SERVICES[s.service]) + " for your " + s.service.toLowerCase() + " at Fade & Co. is confirmed. Receipt attached. See you soon!");
+    log("Card payment taken: " + money(SERVICES[s.service]) + " from " + s.name + " (demo only — no real card charged). Paid via Stripe, straight to the business’s bank.");
+    render();
+  });
+
+  document.getElementById("actNoShow").addEventListener("click", function(){
+    var s = slots.filter(function(x){ return x.status === "booked" || x.status === "reminded"; })[0];
+    if (!s){ log("No booked customer left to mark as a no-show."); return; }
+    s.status = "noshow";
+    log(s.name + " didn’t turn up for the " + s.time + " " + s.service.toLowerCase() + ". Run the morning chasers to send the follow-up.");
+    render();
+  });
+
+  document.getElementById("actChase").addEventListener("click", function(){
+    var noShows = slots.filter(function(x){ return x.status === "noshow"; });
+    var unpaid = slots.filter(function(x){ return x.status === "booked" || x.status === "reminded"; });
+    if (!noShows.length && !unpaid.length){ log("Nothing to chase — no no-shows and nothing outstanding. That’s the idea."); return; }
+    noShows.forEach(function(s){
+      wa("Hi " + s.name + ", sorry we missed you at Fade & Co. today. Life happens — tap here to rebook your " + s.service.toLowerCase() + " when you’re ready.");
+      s.status = "chased"; chased++;
+    });
+    unpaid.forEach(function(s){
+      wa("Hi " + s.name + ", a quick nudge from Fade & Co. — " + money(SERVICES[s.service]) + " for your " + s.service.toLowerCase() + " is still outstanding. Tap here to pay securely by card. Thank you!");
+    });
+    log("Morning chasers done: " + noShows.length + " no-show follow-up" + (noShows.length === 1 ? "" : "s") + " and " + unpaid.length + " payment nudge" + (unpaid.length === 1 ? "" : "s") + " sent — politely, and without you lifting a finger.");
+    render();
+  });
+
+  document.getElementById("demoReset").addEventListener("click", resetDemo);
+  resetDemo();
+
+  /* ================= JOIN FORM ================= */
+  var form = document.getElementById("joinForm");
+  var formErr = document.getElementById("formErr");
+  var formDone = document.getElementById("formDone");
+  var lastMailto = "";
+
+  function buildRequest(){
+    var biz = document.getElementById("jBiz").value.trim();
+    var name = document.getElementById("jName").value.trim();
+    var email = document.getElementById("jEmail").value.trim();
+    var trade = document.getElementById("jTrade").value;
+    var staff = document.getElementById("jStaff").value;
+    var phone = document.getElementById("jPhone").value.trim();
+    var msg = document.getElementById("jMsg").value.trim();
+    var lines = [
+      "DiaryCloud — Request to Join",
+      "",
+      "Business name: " + biz,
+      "Type of business: " + trade,
+      "Your name: " + name,
+      "Email: " + email,
+      "Phone: " + (phone || "—"),
+      "Team size: " + staff,
+      "Anything else: " + (msg || "—"),
+      "",
+      "I’d like to start the 7-day free trial, then the founding offer — £24.50 a month for my first two months, then £49 a month."
+    ];
+    return { text: lines.join("\n"), biz: biz, name: name, email: email };
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var biz = document.getElementById("jBiz").value.trim();
+    var name = document.getElementById("jName").value.trim();
+    var email = document.getElementById("jEmail").value.trim();
+    if (!biz || !name || !email){
+      formErr.textContent = "Please fill in your business name, your name and your email so we can set you up.";
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      formErr.textContent = "That email address doesn’t look quite right — please check it and try again.";
+      return;
+    }
+    formErr.textContent = "";
+    var req = buildRequest();
+    lastMailto = "mailto:hello@diarycloud.co.uk?subject=" + encodeURIComponent("DiaryCloud request to join — " + req.biz) + "&body=" + encodeURIComponent(req.text);
+    document.getElementById("reqText").textContent = req.text;
+    openMail(lastMailto);
+    formDone.hidden = false;
+    formDone.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  });
+
+  function openMail(href){
+    var a = document.createElement("a");
+    a.href = href;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  document.getElementById("againReq").addEventListener("click", function(){
+    if (lastMailto) openMail(lastMailto);
+  });
+
+  document.getElementById("copyReq").addEventListener("click", function(){
+    var req = buildRequest();
+    var btn = this;
+    function done(){ btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = "Copy my request"; }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(req.text).then(done, done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = req.text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+
+  /* ================= WALKTHROUGH PLAYER ================= */
+  var scenes = document.querySelectorAll(".walk-scene");
+  var captionEl = document.getElementById("walkCaption");
+  var labelEl = document.getElementById("walkStepLabel");
+  var dotsEl = document.getElementById("walkDots");
+  var playBtn = document.getElementById("walkPlay");
+  var restartBtn = document.getElementById("walkRestart");
+  if (!scenes.length || !captionEl || !playBtn) return;
+
+  var captions = [
+    "Your customer books themselves in — skin fade, Saturday 11:30, straight from your booking page. No phone call, no paper diary.",
+    "The booking lands in your diary the second it’s made — every team member’s column, always up to date.",
+    "A confirmation lands on the customer’s phone automatically, and they can rearrange just by replying.",
+    "The day before, DiaryCloud sends the reminder for you — that’s how the no-shows dry up.",
+    "The customer pays by card, and the money heads straight to your bank via Stripe. Booking handled, start to finish."
+  ];
+
+  var idx = 0, timer = null;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function show(i){
+    idx = ((i % scenes.length) + scenes.length) % scenes.length;
+    scenes.forEach(function(s, j){ s.classList.toggle("active", j === idx); });
+    captionEl.textContent = captions[idx];
+    if (labelEl) labelEl.textContent = "Step " + (idx + 1) + " of " + scenes.length;
+    if (dotsEl) Array.prototype.forEach.call(dotsEl.children, function(d, j){ d.classList.toggle("on", j === idx); });
+  }
+  function play(){
+    if (timer) return;
+    timer = setInterval(function(){ show(idx + 1); }, 4000);
+    playBtn.textContent = "⏸ Pause";
+  }
+  function pause(){
+    if (timer){ clearInterval(timer); timer = null; }
+    playBtn.textContent = "▶ Play";
+  }
+  playBtn.addEventListener("click", function(){ if (timer) pause(); else play(); });
+  if (restartBtn) restartBtn.addEventListener("click", function(){ show(0); play(); });
+
+  show(0);
+  if (reduceMotion) pause(); else play();
+})();
+</script>
+</body>
+</html>
