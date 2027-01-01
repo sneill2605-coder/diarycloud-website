@@ -393,6 +393,30 @@
   .walk-dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
   .walk-dots i.on{background:var(--brand)}
   .walk-steplabel{color:var(--muted);font-weight:700;font-size:.88rem}
+
+  /* ---------- Online booking page demo ---------- */
+  .bwalk-scene{display:none}
+  .bwalk-scene.active{display:block;animation:walkIn .45s ease}
+  .bwalk-scene h4{margin:0 0 10px;font-size:.95rem;font-weight:800}
+  .bwalk-scene .wlabel{font-weight:800;font-size:.8rem;color:var(--muted);margin:10px 0 6px}
+  .book-logo{height:44px;width:auto;display:block;background:#fff;border-radius:10px;padding:3px 8px;box-shadow:var(--shadow-sm)}
+  .book-linkpill{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem;color:var(--brand-deep);word-break:break-all}
+  .book-note{color:var(--muted);font-weight:600;font-size:.88rem;margin-top:10px}
+  .book-field{background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:8px}
+  .book-field small{display:block;font-weight:800;font-size:.72rem;color:var(--muted);letter-spacing:.02em}
+  .book-field span{font-weight:700;font-size:.95rem}
+  .book-summary{background:var(--warn-bg);border-radius:12px;padding:10px 12px;font-weight:700;font-size:.9rem;color:var(--ink-soft);margin-top:12px}
+  .book-powered{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);color:var(--muted);font-weight:700;font-size:.78rem}
+  .book-powered img{height:22px;width:auto;background:#fff;border-radius:6px;padding:2px 5px;border:1px solid var(--line)}
+  .book-diaryhead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .book-diaryhead img{height:24px;width:auto;background:#fff;border-radius:6px;padding:2px 5px;border:1px solid var(--line)}
+  .book-diaryhead h4{margin:0}
+  .tag-online{background:var(--brand);color:#fff}
+  .book-points{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:760px;margin:26px auto 0}
+  .book-point{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-weight:600;color:var(--ink-soft);font-size:.97rem}
+  .book-point b{color:var(--ink);display:block;margin-bottom:2px}
+  .book-demo-note{text-align:center;color:var(--muted);font-weight:600;font-size:.88rem;margin-top:16px}
+  @media (max-width:700px){ .book-points{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -546,6 +570,102 @@
           <span class="walk-dots" id="walkDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span>
           <span class="walk-steplabel" id="walkStepLabel">Step 1 of 5</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ONLINE BOOKING PAGE ================= -->
+  <section class="block" id="book" style="padding-top:20px">
+    <div class="wrap">
+      <img class="book-logo" src="logo.png" alt="DiaryCloud — Booking Software" />
+      <h2 style="margin-top:16px">Your own online booking page — customers book themselves in</h2>
+      <p class="sub">Every DiaryCloud business gets a booking page of its own, with its own link. Send it to customers, or put it on your socials, your website or your Google profile. Customers pick a service, a staff member and a free time, leave their name and number, and the booking lands straight in your diary — day or night, no phone call needed. You’ll find your link in the app under <b>Setup → Your online booking page</b>, with copy and preview buttons.</p>
+
+      <div class="walk-shell">
+        <div class="walk-stage">
+          <div class="walk-phone" aria-hidden="true">
+            <div class="notch"></div>
+
+            <div class="bwalk-scene active" data-bscene="1">
+              <h4>Share your link anywhere</h4>
+              <div class="book-linkpill">🔗 app.diarycloud.co.uk/book/neill-s-hair-studio</div>
+              <p class="wlabel">PUT IT WHERE YOUR CUSTOMERS ARE</p>
+              <div class="walk-chiprow">
+                <span class="walk-chip">Instagram bio</span>
+                <span class="walk-chip">Facebook page</span>
+                <span class="walk-chip">Google profile</span>
+                <span class="walk-chip">Your website</span>
+                <span class="walk-chip">Text &amp; WhatsApp</span>
+              </div>
+              <p class="book-note">One link, yours for as long as you’re with DiaryCloud. No app for your customers to download, and no account for them to create.</p>
+            </div>
+
+            <div class="bwalk-scene" data-bscene="2">
+              <h4>Neill’s Hair Studio — Book online</h4>
+              <p class="wlabel">CHOOSE A SERVICE</p>
+              <div class="walk-chiprow">
+                <span class="walk-chip sel">Cut &amp; finish — 45 mins · £38</span>
+                <span class="walk-chip">Blow dry — 30 mins</span>
+                <span class="walk-chip">Full colour — 2 hrs</span>
+              </div>
+              <p class="book-note">Your services, your durations, your prices — exactly as you’ve set them up.</p>
+              <div class="book-powered"><span>Booking page by</span><img src="logo.png" alt="DiaryCloud" /></div>
+            </div>
+
+            <div class="bwalk-scene" data-bscene="3">
+              <h4>Neill’s Hair Studio — Book online</h4>
+              <p class="wlabel">WHO WITH?</p>
+              <div class="walk-chiprow">
+                <span class="walk-chip sel">Chloe</span>
+                <span class="walk-chip">Megan</span>
+                <span class="walk-chip">No preference</span>
+              </div>
+              <p class="wlabel">CHOOSE A TIME — SATURDAY</p>
+              <div class="walk-chiprow">
+                <span class="walk-chip sel">09:00</span>
+                <span class="walk-chip">10:15</span>
+                <span class="walk-chip">11:30</span>
+                <span class="walk-chip">13:45</span>
+              </div>
+              <p class="book-note">Only genuinely free times are shown — taken slots never appear, so nobody can book over an existing appointment.</p>
+              <div class="book-powered"><span>Booking page by</span><img src="logo.png" alt="DiaryCloud" /></div>
+            </div>
+
+            <div class="bwalk-scene" data-bscene="4">
+              <h4>Neill’s Hair Studio — Book online</h4>
+              <p class="wlabel">YOUR DETAILS</p>
+              <div class="book-field"><small>YOUR NAME</small><span>Sarah Jones</span></div>
+              <div class="book-field"><small>MOBILE NUMBER</small><span>07700 900123</span></div>
+              <div class="book-summary">Cut &amp; finish with Chloe — Saturday 09:00 · £38</div>
+              <span class="btn btn-primary" style="display:flex;width:100%;margin-top:12px">Confirm booking</span>
+              <div class="book-powered"><span>Booking page by</span><img src="logo.png" alt="DiaryCloud" /></div>
+            </div>
+
+            <div class="bwalk-scene" data-bscene="5">
+              <div class="book-diaryhead"><img src="logo.png" alt="DiaryCloud" /><h4>Your diary — Saturday</h4></div>
+              <div class="appt walk-new"><span class="time">09:00</span><span class="who"><b>Sarah — Cut &amp; finish</b><span>with Chloe</span></span><span class="tag tag-online">Booked online</span></div>
+              <div class="appt"><span class="time">10:15</span><span class="who"><b>Free slot</b><span>Open for booking</span></span><span class="tag tag-free">Open</span></div>
+              <div class="appt"><span class="time">11:30</span><span class="who"><b>Emma — Blow dry</b><span>with Megan</span></span><span class="tag tag-booked">Booked</span></div>
+              <div class="phone-foot"><span>Confirmation</span><span>Sent to Sarah ✓</span></div>
+            </div>
+
+          </div>
+        </div>
+        <p class="walk-caption" id="bookCaption" role="status" aria-live="polite">Every DiaryCloud business gets its own booking link. Share it anywhere — socials, your website, your Google profile.</p>
+        <div class="walk-controls">
+          <button class="btn btn-primary btn-small" id="bookPlay" type="button">⏸ Pause</button>
+          <button class="btn btn-ghost btn-small" id="bookRestart" type="button">↺ Watch again</button>
+          <span class="walk-dots" id="bookDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span>
+          <span class="walk-steplabel" id="bookStepLabel">Step 1 of 5</span>
+        </div>
+      </div>
+      <p class="book-demo-note">Demo — an example salon with example details. Your real page carries your own business name, services and prices.</p>
+
+      <div class="book-points">
+        <div class="book-point"><b>🔗 One link, everywhere</b>Send it to a customer, or add it to your Instagram bio, Facebook page, Google profile or website — it just works.</div>
+        <div class="book-point"><b>🕐 Open day and night</b>Customers book while you’re mid-appointment, closed, or asleep. Your diary fills itself.</div>
+        <div class="book-point"><b>🚫 No double-bookings</b>Only free times are shown, and every slot is checked again at the moment of booking — it can never be taken twice.</div>
+        <div class="book-point"><b>📅 Straight into your diary</b>The booking appears at once, marked “Booked online”, and the confirmation is logged in your messages.</div>
       </div>
     </div>
   </section>
@@ -1227,6 +1347,53 @@
     "A confirmation lands on the customer’s phone automatically, and they can rearrange just by replying.",
     "The day before, DiaryCloud sends the reminder for you — that’s how the no-shows dry up.",
     "The customer pays by card, and the money heads straight to your bank via Stripe. Booking handled, start to finish."
+  ];
+
+  var idx = 0, timer = null;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function show(i){
+    idx = ((i % scenes.length) + scenes.length) % scenes.length;
+    scenes.forEach(function(s, j){ s.classList.toggle("active", j === idx); });
+    captionEl.textContent = captions[idx];
+    if (labelEl) labelEl.textContent = "Step " + (idx + 1) + " of " + scenes.length;
+    if (dotsEl) Array.prototype.forEach.call(dotsEl.children, function(d, j){ d.classList.toggle("on", j === idx); });
+  }
+  function play(){
+    if (timer) return;
+    timer = setInterval(function(){ show(idx + 1); }, 4000);
+    playBtn.textContent = "⏸ Pause";
+  }
+  function pause(){
+    if (timer){ clearInterval(timer); timer = null; }
+    playBtn.textContent = "▶ Play";
+  }
+  playBtn.addEventListener("click", function(){ if (timer) pause(); else play(); });
+  if (restartBtn) restartBtn.addEventListener("click", function(){ show(0); play(); });
+
+  show(0);
+  if (reduceMotion) pause(); else play();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+
+  /* ================= ONLINE BOOKING DEMO PLAYER ================= */
+  var scenes = document.querySelectorAll(".bwalk-scene");
+  var captionEl = document.getElementById("bookCaption");
+  var labelEl = document.getElementById("bookStepLabel");
+  var dotsEl = document.getElementById("bookDots");
+  var playBtn = document.getElementById("bookPlay");
+  var restartBtn = document.getElementById("bookRestart");
+  if (!scenes.length || !captionEl || !playBtn) return;
+
+  var captions = [
+    "Every DiaryCloud business gets its own booking link. Share it anywhere — socials, your website, your Google profile.",
+    "Your customer picks a service — your real durations and prices, exactly as you’ve set them up.",
+    "They choose a stylist or “no preference”, then a time. Only genuinely free times show — and the slot is checked again the moment they book, so you can never be double-booked.",
+    "They leave their name and mobile number and tap confirm. No account, no password, no app to download.",
+    "Done — the booking is in your diary, marked “Booked online”, and the customer gets a confirmation. Day or night, even while you’re mid-appointment."
   ];
 
   var idx = 0, timer = null;
