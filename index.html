@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="DiaryCloud — bookings, card payments and automatic chasers for salons, barbers and small businesses. 7-day free trial, then a founding offer of 50% off your first two months (£24.50 a month), then one flat £49 a month. No commission, no per-staff charges." />
+<meta name="description" content="DiaryCloud — bookings, card payments and automatic chasers for any business that runs on bookings: garages, salons, dog groomers, clinics, window cleaners and more. 7-day free trial, then a founding offer of 50% off your first two months (£24.50 a month), then one flat £49 a month. No commission, no per-staff charges." />
 <link rel="icon" href="data:," />
 <title>DiaryCloud — Bookings, payments &amp; chasers, handled</title>
 <link rel="manifest" href="manifest.json" />
@@ -178,6 +178,22 @@
     display:flex;align-items:center;justify-content:center;gap:8px;
   }
   .trust li svg{flex:none}
+
+  /* ---------- Hero cloud, trade row & fact tiles ---------- */
+  .hero{position:relative}
+  .hero-cloud{position:absolute;top:6px;right:-40px;width:min(520px,72vw);opacity:.07;color:var(--brand);pointer-events:none;z-index:0}
+  .hero-cloud svg{display:block;width:100%;height:auto;fill:currentColor}
+  .hero .wrap{position:relative;z-index:1}
+  .trades{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .trade{
+    display:flex;flex-direction:column;align-items:center;gap:6px;min-width:84px;flex:1 1 84px;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:12px 8px 10px;box-shadow:var(--shadow-sm);
+    font-weight:800;font-size:.85rem;color:var(--ink-soft);text-align:center;
+  }
+  .trade svg{color:var(--brand);flex:none}
+  .fact-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+  @media (max-width:700px){ .fact-tiles{grid-template-columns:1fr 1fr} }
 
   section.block{padding:64px 0}
   .block h2{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:800;max-width:22em}
@@ -367,6 +383,18 @@
   .cal-paid{background:var(--good-bg);color:var(--good)}
   .cal-free{border:1.5px dashed var(--line);color:var(--muted);background:transparent}
   @media (prefers-color-scheme: dark){ .cal-booked{background:#17335f;color:#8db6ff} }
+  .mcal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .mcal .dow{text-align:center;font-size:.72rem;font-weight:800;color:var(--muted);padding:2px 0}
+  .mcal .mday{border:1px solid var(--line);border-radius:10px;padding:6px 7px;min-height:62px;font-size:.72rem;font-weight:700;color:var(--muted);background:var(--surface)}
+  .mcal .mday b{display:block;font-size:.92rem;color:var(--ink)}
+  .mcal .mday.dim{opacity:.38}
+  .mcal .mday.today{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+  .mcal .mday.today b{color:var(--brand)}
+  .mcal .ev{display:block;border-radius:6px;padding:2px 5px;margin-top:3px;font-size:.68rem;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mcal .ev-booked{background:#e3edff;color:#0f56c9}
+  .mcal .ev-paid{background:var(--good-bg);color:var(--good)}
+  @media (prefers-color-scheme: dark){ .mcal .ev-booked{background:#17335f;color:#8db6ff} }
+  @media (max-width:700px){ .mcal .mday{min-height:48px;padding:4px 5px} .mcal .ev{font-size:.6rem} }
   .shot .wa-panel{min-height:0}
   .dash-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .dash-stats .stat{min-width:0}
@@ -440,11 +468,21 @@
 
   <!-- ================= HERO / ADVERT ================= -->
   <div class="hero">
+    <div class="hero-cloud" aria-hidden="true">
+      <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><path d="M176 300c-61 0-110-44-110-98 0-49 38-90 88-97C168 52 220 16 282 16c53 0 100 27 126 69 13-4 27-6 41-6 69 0 125 50 125 111 0 60-54 110-121 110H176z"/></svg>
+    </div>
     <div class="wrap hero-grid">
       <div>
         <span class="price-chip"><span class="dot"></span> <strong>7 days free</strong>, then <strong>50% off your first 2 months</strong> — founding offer</span>
         <h1>Your diary, payments and chasers — <span class="hl">handled</span>, while you do the <span class="hl-amber">actual work</span>.</h1>
-        <p class="lede">DiaryCloud is the booking system for salons, barbers and busy small businesses. Customers book themselves in, pay by card, and get reminded automatically — so your chairs stay full and the no-shows dry up.</p>
+        <p class="lede"><strong>You get on with the job in hand — leave the bookings to us.</strong> Built for businesses that run on bookings — garages, salons, window cleaners, groomers, clinics… Customers book themselves in, pay by card, and get reminded automatically — so your diary stays full and the no-shows dry up.</p>
+        <div class="trades" aria-label="Trades DiaryCloud is built for">
+          <span class="trade"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>Garages</span>
+          <span class="trade"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg>Salons</span>
+          <span class="trade"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7 6.7 8.1a7.5 7.5 0 1 0 10.6 0L12 2.7z"/><path d="M9.5 13.5a2.8 2.8 0 0 0 2 3.2"/></svg>Window cleaners</span>
+          <span class="trade"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="10" r="1.8"/><circle cx="9.5" cy="5.5" r="1.8"/><circle cx="14.5" cy="5.5" r="1.8"/><circle cx="18.5" cy="10" r="1.8"/><path d="M12 11c3.2 0 6 2.6 6 5.2 0 2-1.6 3.3-3.6 3.3-1 0-1.6-.4-2.4-.4s-1.4.4-2.4.4C7.6 19.5 6 18.2 6 16.2 6 13.6 8.8 11 12 11z"/></svg>Groomers</span>
+          <span class="trade"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4A5.2 5.2 0 1 1 12 6.3a5.2 5.2 0 1 1 7.5 6.3z"/><path d="M3.5 12h5l1.5-3 3 6 1.5-3h6"/></svg>Clinics</span>
+        </div>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#join">Start your 7-day free trial</a>
           <a class="btn btn-ghost" href="#demo">▶&nbsp; See it working</a>
@@ -489,11 +527,157 @@
     </div>
   </div>
 
+  <!-- ================= SCREENS ================= -->
+  <section class="block" id="screens" style="padding-top:20px">
+    <div class="wrap">
+      <h2>Every screen, doing its job</h2>
+      <p class="sub">Modern, clean and dead easy to use — your whole month on one page. Shown with just one example business — our example shop, Fade &amp; Co. Barbers — but every trade gets the same screens: the calendar, the money, the messages, the day at a glance. One system, and all of it updates itself.</p>
+
+      <div class="screens-grid">
+
+        <div class="shot" style="grid-column:1/-1">
+          <div class="shot-head"><span class="dot3"><i></i><i></i><i></i></span><b>Calendar</b><span>Month view — January</span></div>
+          <div class="shot-body" aria-hidden="true">
+            <div class="mcal">
+              <span class="dow">Mon</span><span class="dow">Tue</span><span class="dow">Wed</span><span class="dow">Thu</span><span class="dow">Fri</span><span class="dow">Sat</span><span class="dow">Sun</span>
+              <div class="mday dim"><b>28</b></div>
+              <div class="mday dim"><b>29</b></div>
+              <div class="mday dim"><b>30</b></div>
+              <div class="mday dim"><b>31</b></div>
+              <div class="mday"><b>1</b><span class="ev ev-paid">MOT — Dave ✓</span><span class="ev ev-booked">Groom — Bella</span></div>
+              <div class="mday"><b>2</b><span class="ev ev-booked">Cut &amp; finish ×3</span></div>
+              <div class="mday"><b>3</b>Closed</div>
+              <div class="mday"><b>4</b><span class="ev ev-paid">Service ✓</span><span class="ev ev-booked">Window round A</span></div>
+              <div class="mday"><b>5</b><span class="ev ev-booked">Physio ×2</span></div>
+              <div class="mday"><b>6</b><span class="ev ev-paid">Brake check ✓</span></div>
+              <div class="mday"><b>7</b></div>
+              <div class="mday"><b>8</b><span class="ev ev-booked">Nails — Priya</span><span class="ev ev-paid">MOT ✓</span></div>
+              <div class="mday today"><b>9 · Today</b><span class="ev ev-booked">Skin fade — Marcus</span><span class="ev ev-paid">Beard trim ✓</span></div>
+              <div class="mday"><b>10</b>Closed</div>
+              <div class="mday"><b>11</b><span class="ev ev-booked">Window round B</span></div>
+              <div class="mday"><b>12</b><span class="ev ev-paid">Full groom ✓</span></div>
+              <div class="mday"><b>13</b></div>
+              <div class="mday"><b>14</b><span class="ev ev-booked">MOT ×2</span></div>
+              <div class="mday"><b>15</b><span class="ev ev-paid">Colour ✓</span></div>
+              <div class="mday"><b>16</b><span class="ev ev-booked">Tutoring ×3</span></div>
+              <div class="mday"><b>17</b>Closed</div>
+              <div class="mday"><b>18</b><span class="ev ev-booked">Service — Ramp 1</span></div>
+              <div class="mday"><b>19</b><span class="ev ev-paid">Office clean ✓</span></div>
+              <div class="mday"><b>20</b></div>
+              <div class="mday"><b>21</b><span class="ev ev-booked">Physio — Sam</span></div>
+              <div class="mday"><b>22</b><span class="ev ev-paid">MOT ✓</span></div>
+              <div class="mday"><b>23</b><span class="ev ev-booked">Cut &amp; finish ×2</span></div>
+              <div class="mday"><b>24</b>Closed</div>
+              <div class="mday"><b>25</b><span class="ev ev-booked">Window round C</span></div>
+              <div class="mday"><b>26</b><span class="ev ev-paid">Groom ✓</span></div>
+              <div class="mday"><b>27</b></div>
+              <div class="mday"><b>28</b><span class="ev ev-booked">Brake pads</span></div>
+              <div class="mday"><b>29</b><span class="ev ev-paid">Massage ✓</span></div>
+              <div class="mday"><b>30</b><span class="ev ev-booked">MOT ×3</span></div>
+              <div class="mday"><b>31</b>Closed</div>
+            </div>
+          </div>
+          <p class="shot-cap"><b>Your whole month on one page.</b> Every booking, every gap, every busy day — see the month fill up at a glance, and tap any day to open it.</p>
+        </div>
+
+        <div class="shot">
+          <div class="shot-head"><span class="dot3"><i></i><i></i><i></i></span><b>Calendar</b><span>Week view</span></div>
+          <div class="shot-body" aria-hidden="true">
+            <div class="cal-week">
+              <span class="cal-day">Mon<b>4</b></span>
+              <span class="cal-day">Tue<b>5</b></span>
+              <span class="cal-day">Wed<b>6</b></span>
+              <span class="cal-day">Thu<b>7</b></span>
+              <span class="cal-day">Fri<b>8</b></span>
+              <span class="cal-day today">Sat<b>9</b></span>
+              <span class="cal-day">Sun<b>10</b></span>
+            </div>
+            <div class="cal-cols">
+              <div class="cal-col">
+                <h5>Jay</h5>
+                <div class="cal-slot cal-paid">09:00 · Marcus — Skin fade<small>Paid £18</small></div>
+                <div class="cal-slot cal-free">11:30 · Free slot<small>Tap to book</small></div>
+                <div class="cal-slot cal-paid">13:00 · Tom — Beard trim<small>Paid £12</small></div>
+                <div class="cal-slot cal-free">15:00 · Free slot<small>Tap to book</small></div>
+              </div>
+              <div class="cal-col">
+                <h5>Sam</h5>
+                <div class="cal-slot cal-free">09:30 · Free slot<small>Tap to book</small></div>
+                <div class="cal-slot cal-booked">10:00 · Priya — Cut &amp; finish<small>Booked</small></div>
+                <div class="cal-slot cal-free">12:00 · Free slot<small>Tap to book</small></div>
+                <div class="cal-slot cal-booked">14:30 · Leanne — Cut &amp; finish<small>Booked</small></div>
+              </div>
+            </div>
+          </div>
+          <p class="shot-cap"><b>The week at a glance.</b> Every team member’s column side by side — booked, paid and free slots in different colours, so the gaps jump out at you.</p>
+        </div>
+
+        <div class="shot">
+          <div class="shot-head"><span class="dot3"><i></i><i></i><i></i></span><b>Payments &amp; invoices</b><span>Today</span></div>
+          <div class="shot-body" aria-hidden="true">
+            <div class="mini-row"><span>MOT — Dave<small>Card · paid online</small></span><span class="amt">£35.00</span></div>
+            <div class="mini-row"><span>Dog groom — Bella<small>Card · paid online</small></span><span class="amt">£12.00</span></div>
+            <div class="mini-row"><span>Window clean — Mrs Patel<small>Card · paid online</small></span><span class="amt">£8.00</span></div>
+            <div class="mini-row"><span><b>Total taken today</b></span><span class="amt">£55.00</span></div>
+            <div class="mini-row"><span>Invoice #1042 — Full service<small>Emailed to the customer · receipt sent automatically</small></span><span class="tag tag-booked">Sent</span></div>
+          </div>
+          <p class="shot-cap"><b>The money, sorted.</b> Payments and deposits at booking; invoices raised, chased and collected — paid and outstanding at a glance, straight to your bank via Stripe.</p>
+        </div>
+
+        <div class="shot">
+          <div class="shot-head"><span class="dot3"><i></i><i></i><i></i></span><b>Messages</b><span>WhatsApp &amp; text</span></div>
+          <div class="shot-body" aria-hidden="true">
+            <div class="wa-panel">
+              <div class="wa-msg">
+                <div class="from">Fade &amp; Co. Barbers · via DiaryCloud</div>
+                <div>Hi Marcus! You’re booked in at Fade &amp; Co. — Skin fade on Saturday at 11:30 with Jay. We’ll send a reminder the day before. Need to rearrange? Just reply to this message.</div>
+                <div class="when">09:12 ✓✓</div>
+              </div>
+              <div class="wa-msg">
+                <div class="from">Fade &amp; Co. Barbers · via DiaryCloud</div>
+                <div>Hi Priya, a quick reminder from Fade &amp; Co. — your cut &amp; finish is tomorrow at 10:00 with Sam. Running late or need to move it? Just reply here.</div>
+                <div class="when">18:04 ✓✓</div>
+              </div>
+            </div>
+          </div>
+          <p class="shot-cap"><b>Messages that send themselves.</b> Confirmations, day-before reminders and chasers go out in your business’s name — and customers just reply, like it’s you.</p>
+        </div>
+
+        <div class="shot">
+          <div class="shot-head"><span class="dot3"><i></i><i></i><i></i></span><b>Today</b><span>Dashboard</span></div>
+          <div class="shot-body" aria-hidden="true">
+            <div class="dash-stats">
+              <div class="stat"><b>4</b><span>Bookings today</span></div>
+              <div class="stat"><b>£55.00</b><span>Taken in payments</span></div>
+              <div class="stat"><b>6</b><span>Messages sent</span></div>
+              <div class="stat"><b>1</b><span>No-shows chased</span></div>
+            </div>
+            <div class="mini-row" style="margin-top:10px"><span>11:30 free slot<small>Offered to your waiting list — 2 people</small></span><span class="tag tag-booked">Offered</span></div>
+          </div>
+          <p class="shot-cap"><b>The day at a glance.</b> Bookings, takings and messages — the numbers you actually check, on the first screen you open.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="block" id="how" style="padding-top:20px;padding-bottom:20px">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="steps" style="margin-top:26px">
+        <div class="step"><div class="num">1</div><h3>Sign up free</h3><p>Start your 7-day free trial — no card needed.</p></div>
+        <div class="step"><div class="num">2</div><h3>Add your services and staff</h3><p>Your services, prices and team — you add them in minutes, with free help on hand.</p></div>
+        <div class="step"><div class="num">3</div><h3>Customers book themselves in</h3><p>Share your booking page, and bookings land straight in your diary.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= WALKTHROUGH ================= -->
   <section class="block" id="watch" style="padding-top:44px">
     <div class="wrap">
       <h2>Watch a booking happen — start to finish</h2>
-      <p class="sub">Thirty seconds in the life of one booking at our example shop, Fade &amp; Co. Barbers — from the customer tapping “book” to the money heading to the bank. It’s the same flow you can try yourself in the live demo further down this page.</p>
+      <p class="sub">Thirty seconds in the life of one booking, shown with just one example business — our example shop, Fade &amp; Co. Barbers — from the customer tapping “book” to the money heading to the bank. Same flow for a garage, a groomer, a clinic, a cleaning round — and the same flow you can try yourself in the live demo further down this page.</p>
 
       <div class="walk-shell">
         <div class="walk-stage">
@@ -579,7 +763,7 @@
     <div class="wrap">
       <img class="book-logo" src="logo.png" alt="DiaryCloud — Booking Software" />
       <h2 style="margin-top:16px">Your own online booking page — customers book themselves in</h2>
-      <p class="sub">Every DiaryCloud business gets a booking page of its own, with its own link. Send it to customers, or put it on your socials, your website or your Google profile. Customers pick a service, a staff member and a free time, leave their name and number, and the booking lands straight in your diary — day or night, no phone call needed. You’ll find your link in the app under <b>Setup → Your online booking page</b>, with copy and preview buttons.</p>
+      <p class="sub">Every DiaryCloud business gets a booking page of its own, with its own link. Send it to customers, or put it on your socials, your website or your Google profile. Customers pick a service, a staff member and a free time, leave their name and number, and the booking lands straight in your diary — day or night, no phone call needed. It works the same whether the booking is an MOT, a haircut, a dog groom or a window-cleaning visit. You’ll find your link in the app under <b>Setup → Your online booking page</b>, with copy and preview buttons.</p>
 
       <div class="walk-shell">
         <div class="walk-stage">
@@ -663,7 +847,7 @@
 
       <div class="book-points">
         <div class="book-point"><b>🔗 One link, everywhere</b>Send it to a customer, or add it to your Instagram bio, Facebook page, Google profile or website — it just works.</div>
-        <div class="book-point"><b>🕐 Open day and night</b>Customers book while you’re mid-appointment, closed, or asleep. Your diary fills itself.</div>
+        <div class="book-point"><b>🕐 Open day and night</b>Customers book while you’re mid-job, closed, or asleep. Your diary fills itself.</div>
         <div class="book-point"><b>🚫 No double-bookings</b>Only free times are shown, and every slot is checked again at the moment of booking — it can never be taken twice.</div>
         <div class="book-point"><b>📅 Straight into your diary</b>The booking appears at once, marked “Booked online”, and the confirmation is logged in your messages.</div>
       </div>
@@ -674,21 +858,21 @@
   <section class="block" id="what" style="padding-top:20px">
     <div class="wrap">
       <h2>Everything a paper diary can’t do — in one place</h2>
-      <p class="sub">DiaryCloud lives in the cloud, so it works on your phone, your tablet and your computer. Nothing to install, nothing to update, no book getting lost down the back of the till.</p>
+      <p class="sub">DiaryCloud lives in the cloud, so it works on your phone, your tablet and your computer. Nothing to install, nothing to update, no book getting lost down the back of the till. MOTs against ramps, grooms, treatments, cleans, lessons — if it’s booked in, it fits.</p>
 
       <div class="feature">
         <div>
           <h3>📅 A diary that fills itself</h3>
-          <p>Your customers book their own appointments from your booking page, day or night. You see the whole week at a glance, for every member of the team, from anywhere.</p>
+          <p>Your customers book their own appointments from your booking page, day or night. You see the whole week at a glance, for every member of the team — or every ramp, room or round — from anywhere.</p>
           <ul>
             <li>Online booking page with your name, services and prices</li>
-            <li>Every staff member’s column side by side</li>
+            <li>Every column side by side — staff, mechanics and ramps, rooms or rounds</li>
             <li>Works on any phone or computer — nothing to install</li>
             <li>Gaps get offered to your waiting list automatically</li>
           </ul>
         </div>
         <div class="f-visual" aria-hidden="true">
-          <div class="mini-row"><span>Mon 9:00 <small>Marcus — Skin fade</small></span><span class="tag tag-paid">Booked</span></div>
+          <div class="mini-row"><span>Mon 9:00 <small>Dave — MOT, Ramp 2</small></span><span class="tag tag-paid">Booked</span></div>
           <div class="mini-row"><span>Mon 10:00 <small>Priya — Cut &amp; finish</small></span><span class="tag tag-paid">Booked</span></div>
           <div class="mini-row"><span>Mon 11:30 <small>Waiting list: 2 people</small></span><span class="tag tag-booked">Offered</span></div>
           <div class="mini-row"><span>Tue 9:30 <small>New online booking</small></span><span class="tag tag-paid">Just in</span></div>
@@ -698,19 +882,42 @@
       <div class="feature flip">
         <div>
           <h3>💳 Payments without the awkward bit</h3>
-          <p>Take card payments and deposits when customers book, so a no-show no longer means an empty chair and an empty pocket. Money goes through Stripe, straight into your bank.</p>
+          <p>Take card payments and deposits when customers book, so a no-show no longer means an empty slot, a lost job and an empty pocket. Money goes through Stripe, straight into your bank.</p>
           <ul>
             <li>Card payments and deposits at the point of booking</li>
             <li>Paid securely by Stripe — money lands in your bank account</li>
-            <li>Automatic receipts for your customers — and a proper invoice whenever you need one</li>
+            <li>Automatic receipts for your customers</li>
+            <li>Invoices raised, chased and collected — see what’s paid and what’s outstanding at a glance</li>
+            <li>Search back through your invoices by customer name or date — a full 12 months of history</li>
             <li>See the day’s takings at a glance</li>
           </ul>
         </div>
         <div class="f-visual" aria-hidden="true">
-          <div class="mini-row"><span>Skin fade — Marcus<small>Card · paid online</small></span><span class="amt">£18.00</span></div>
-          <div class="mini-row"><span>Colour deposit — Leanne<small>Card · paid online</small></span><span class="amt">£25.00</span></div>
-          <div class="mini-row"><span>Beard trim — Tom<small>Card · paid online</small></span><span class="amt">£12.00</span></div>
+          <div class="mini-row"><span>Full dog groom — Bella<small>Card · paid online</small></span><span class="amt">£18.00</span></div>
+          <div class="mini-row"><span>MOT deposit — Dave<small>Card · paid online</small></span><span class="amt">£25.00</span></div>
+          <div class="mini-row"><span>Window clean — Mrs Patel<small>Card · paid online</small></span><span class="amt">£12.00</span></div>
           <div class="mini-row"><span><b>Total of the payments above</b></span><span class="amt">£55.00</span></div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>🧾 Invoicing — handled, all of it</h3>
+          <p>We’ve got your invoicing handled. Raise an invoice in seconds, and DiaryCloud keeps it, tracks it and chases it for you — so nothing you’re owed slips through.</p>
+          <ul>
+            <li>Raise an invoice in seconds — sent straight to your customer</li>
+            <li>Every invoice stored safely — reprint any invoice, any time</li>
+            <li>Search back 12 months, by customer name or date</li>
+            <li>Paid vs outstanding at a glance</li>
+            <li>Overdue? Chasers go out for you — polite, firm, and collected sooner</li>
+          </ul>
+        </div>
+        <div class="f-visual" aria-hidden="true">
+          <div class="mini-row"><span>Invoice #1042 — Full service<small>Khan · Garage</small></span><span class="tag tag-paid">Paid</span></div>
+          <div class="mini-row"><span>Invoice #1043 — MOT &amp; brakes<small>Dave · Garage</small></span><span class="tag tag-booked">Outstanding</span></div>
+          <div class="mini-row"><span>Invoice #1044 — Full groom<small>Bella · Dog groomers</small></span><span class="tag tag-paid">Paid</span></div>
+          <div class="mini-row"><span>Invoice #1045 — Window round<small>Mrs Patel · Window cleaning</small></span><span class="tag tag-paid">Paid</span></div>
+          <div class="mini-row"><span><b>Outstanding right now</b></span><span class="amt">1 invoice</span></div>
         </div>
       </div>
 
@@ -726,7 +933,7 @@
           </ul>
         </div>
         <div class="f-visual" aria-hidden="true">
-          <div class="chaser-step"><span class="n">1</span><span><b>Day before</b><span>“Hi Priya, reminder: Cut &amp; finish tomorrow at 10:00. Reply to rearrange.”</span></span></div>
+          <div class="chaser-step"><span class="n">1</span><span><b>Day before</b><span>“Hi Dave, reminder: your MOT is tomorrow at 10:00. Reply to rearrange.”</span></span></div>
           <div class="chaser-step"><span class="n">2</span><span><b>If they miss it</b><span>“Sorry we missed you today — tap here to rebook.”</span></span></div>
           <div class="chaser-step"><span class="n">3</span><span><b>If a payment’s owed</b><span>“Just a nudge — £25 is still outstanding. Tap to pay.”</span></span></div>
         </div>
@@ -735,8 +942,8 @@
       <div class="duo" style="margin-top:44px">
         <div class="panel panel-manager">
           <h3>You get a manager, not a manual</h3>
-          <p>DiaryCloud is a managed service. Your DiaryCloud manager sets everything up for you — your services, prices, staff and opening hours — and stays on hand for setup help, changes and day-to-day support. You never have to wrestle with settings screens alone.</p>
-          <p style="margin-top:12px">And getting hold of your manager is as simple as messaging a person — because that’s exactly what it is. <strong>WhatsApp or text your manager straight from your phone</strong>, the way you’d message anyone: “Block out Friday, I’m off.” “Put the skin fade up to £20.” “There’s a new starter joining Monday.” It gets done for you, and confirmed back by message. No settings screens to learn, no support tickets, no hanging on hold.</p>
+          <p>DiaryCloud is a managed service — but your diary is set up your way. On one clear set-up screen you enter the services you offer — an MOT or a brake check, a haircut, a dog groom, a window-cleaning round, a set of nails, a sports massage, whatever your business does — with your own prices and how long each one takes, plus your staff names and your opening hours. It takes minutes, and your DiaryCloud manager is on hand to help you through it, and stays on hand for changes and day-to-day support.</p>
+          <p style="margin-top:12px">And getting hold of your manager is as simple as messaging a person — because that’s exactly what it is. <strong>WhatsApp or text your manager straight from your phone</strong>, the way you’d message anyone: “Block out Friday, I’m off.” “Put the MOT up to £45.” “There’s a new starter joining Monday.” It gets done for you, and confirmed back by message. No settings screens to learn, no support tickets, no hanging on hold.</p>
           <p class="sig">“Tell us how your business runs. We’ll build your diary around it.”</p>
           <p style="margin-top:12px">Prefer to read it all first? <a href="diarycloud-user-guide.pdf" download><strong>Download the full user guide (PDF)</strong></a> — every screen and feature, in plain English.</p>
         </div>
@@ -754,99 +961,11 @@
     </div>
   </section>
 
-  <!-- ================= SCREENS ================= -->
-  <section class="block" id="screens" style="padding-top:20px">
-    <div class="wrap">
-      <h2>Every screen, doing its job</h2>
-      <p class="sub">These are the actual screens from the live demo further down this page, shown with our example shop — Fade &amp; Co. Barbers. The calendar, the money, the messages and the day at a glance: one system, and all of it updates itself.</p>
-
-      <div class="screens-grid">
-
-        <div class="shot">
-          <div class="shot-head"><span class="dot3"><i></i><i></i><i></i></span><b>Calendar</b><span>Week view</span></div>
-          <div class="shot-body" aria-hidden="true">
-            <div class="cal-week">
-              <span class="cal-day">Mon<b>4</b></span>
-              <span class="cal-day">Tue<b>5</b></span>
-              <span class="cal-day">Wed<b>6</b></span>
-              <span class="cal-day">Thu<b>7</b></span>
-              <span class="cal-day">Fri<b>8</b></span>
-              <span class="cal-day today">Sat<b>9</b></span>
-              <span class="cal-day">Sun<b>10</b></span>
-            </div>
-            <div class="cal-cols">
-              <div class="cal-col">
-                <h5>Jay</h5>
-                <div class="cal-slot cal-paid">09:00 · Marcus — Skin fade<small>Paid £18</small></div>
-                <div class="cal-slot cal-free">11:30 · Free slot<small>Tap to book</small></div>
-                <div class="cal-slot cal-paid">13:00 · Tom — Beard trim<small>Paid £12</small></div>
-                <div class="cal-slot cal-free">15:00 · Free slot<small>Tap to book</small></div>
-              </div>
-              <div class="cal-col">
-                <h5>Sam</h5>
-                <div class="cal-slot cal-free">09:30 · Free slot<small>Tap to book</small></div>
-                <div class="cal-slot cal-booked">10:00 · Priya — Cut &amp; finish<small>Booked</small></div>
-                <div class="cal-slot cal-free">12:00 · Free slot<small>Tap to book</small></div>
-                <div class="cal-slot cal-booked">14:30 · Leanne — Cut &amp; finish<small>Booked</small></div>
-              </div>
-            </div>
-          </div>
-          <p class="shot-cap"><b>The week at a glance.</b> Every team member’s column side by side — booked, paid and free slots in different colours, so the gaps jump out at you.</p>
-        </div>
-
-        <div class="shot">
-          <div class="shot-head"><span class="dot3"><i></i><i></i><i></i></span><b>Payments</b><span>Today</span></div>
-          <div class="shot-body" aria-hidden="true">
-            <div class="mini-row"><span>Skin fade — Marcus<small>Card · paid online</small></span><span class="amt">£18.00</span></div>
-            <div class="mini-row"><span>Beard trim — Tom<small>Card · paid online</small></span><span class="amt">£12.00</span></div>
-            <div class="mini-row"><span>Colour deposit — Leanne<small>Card · paid online</small></span><span class="amt">£25.00</span></div>
-            <div class="mini-row"><span><b>Total taken today</b></span><span class="amt">£55.00</span></div>
-          </div>
-          <p class="shot-cap"><b>The money, sorted.</b> Card payments and deposits taken at the point of booking, landing in your bank via Stripe — and the day’s takings added up for you.</p>
-        </div>
-
-        <div class="shot">
-          <div class="shot-head"><span class="dot3"><i></i><i></i><i></i></span><b>Messages</b><span>WhatsApp &amp; text</span></div>
-          <div class="shot-body" aria-hidden="true">
-            <div class="wa-panel">
-              <div class="wa-msg">
-                <div class="from">Fade &amp; Co. Barbers · via DiaryCloud</div>
-                <div>Hi Marcus! You’re booked in at Fade &amp; Co. — Skin fade on Saturday at 11:30 with Jay. We’ll send a reminder the day before. Need to rearrange? Just reply to this message.</div>
-                <div class="when">09:12 ✓✓</div>
-              </div>
-              <div class="wa-msg">
-                <div class="from">Fade &amp; Co. Barbers · via DiaryCloud</div>
-                <div>Hi Priya, a quick reminder from Fade &amp; Co. — your cut &amp; finish is tomorrow at 10:00 with Sam. Running late or need to move it? Just reply here.</div>
-                <div class="when">18:04 ✓✓</div>
-              </div>
-            </div>
-          </div>
-          <p class="shot-cap"><b>Messages that send themselves.</b> Confirmations, day-before reminders and chasers go out in your business’s name — and customers just reply, like it’s you.</p>
-        </div>
-
-        <div class="shot">
-          <div class="shot-head"><span class="dot3"><i></i><i></i><i></i></span><b>Today</b><span>Dashboard</span></div>
-          <div class="shot-body" aria-hidden="true">
-            <div class="dash-stats">
-              <div class="stat"><b>4</b><span>Bookings today</span></div>
-              <div class="stat"><b>£55.00</b><span>Taken in payments</span></div>
-              <div class="stat"><b>6</b><span>Messages sent</span></div>
-              <div class="stat"><b>1</b><span>No-shows chased</span></div>
-            </div>
-            <div class="mini-row" style="margin-top:10px"><span>11:30 free slot<small>Offered to your waiting list — 2 people</small></span><span class="tag tag-booked">Offered</span></div>
-          </div>
-          <p class="shot-cap"><b>The day at a glance.</b> Bookings, takings and messages — the numbers you actually check, on the first screen you open.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
   <!-- ================= LIVE DEMO ================= -->
   <section class="block" id="demo" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
     <div class="wrap">
       <h2>See it working — try the live demo</h2>
-      <p class="sub">This is a working taster of DiaryCloud running a barber shop’s day. Tap a free slot to book it, send the reminders, take a payment, and watch the customer’s phone on the right. Nothing here is real — it’s a demo, so no card is ever charged.</p>
+      <p class="sub">This is a working taster of DiaryCloud running one example business’s day — a barber shop, shown here as just one example. Same diary, any trade: a garage, a groomer, a clinic, a window-cleaning round. Tap a free slot to book it, send the reminders, take a payment, and watch the customer’s phone on the right. Nothing here is real — it’s a demo, so no card is ever charged.</p>
 
       <div class="demo-shell" style="margin-top:32px">
         <div class="demo-top">
@@ -920,6 +1039,13 @@
       <h2>One price. Everything included.</h2>
       <p class="sub">No tiers, no add-ons, no nasty surprises. Start free for 7 days — if it doesn’t earn its keep, don’t pay a penny. Join now as a founding member and your first two months are half price.</p>
 
+      <div class="fact-tiles">
+        <div class="stat"><b>£49</b><span>flat monthly</span></div>
+        <div class="stat"><b>7 days</b><span>free</span></div>
+        <div class="stat"><b>0%</b><span>commission</span></div>
+        <div class="stat"><b>No</b><span>per-staff charges</span></div>
+      </div>
+
       <div class="steps">
         <div class="step"><div class="num">1</div><h3>Request to join</h3><p>Fill in the short form below. Your DiaryCloud manager gets in touch and sets your diary up for you.</p></div>
         <div class="step"><div class="num">2</div><h3>Try it free for 7 days</h3><p>Your booking page goes live and your access to the full site lands in your inbox. Real bookings, real reminders, no card needed.</p></div>
@@ -937,7 +1063,9 @@
             <li>Every staff member included — no per-person fees</li>
             <li>Online booking page &amp; cloud diary</li>
             <li>Card payments &amp; deposits via Stripe</li>
-            <li>Invoices &amp; receipts for your customers</li>
+            <li>Invoices raised, chased and collected — paid &amp; outstanding at a glance</li>
+            <li>Invoice search — by customer name or date, back a full 12 months</li>
+            <li>Receipts for your customers</li>
             <li>Automatic reminders, no-show &amp; payment chasers</li>
             <li>Managed setup and ongoing support</li>
             <li>Your customer data stays yours</li>
@@ -973,7 +1101,7 @@
       <div class="join-grid">
         <div>
           <h2>Request to join DiaryCloud</h2>
-          <p class="sub" style="margin-bottom:0">Tell us about your business and your DiaryCloud manager will take it from there.</p>
+          <p class="sub" style="margin-bottom:0">You get on with the job in hand — leave the bookings to us. Tell us about your business and your DiaryCloud manager will take it from there.</p>
           <ol class="next-steps">
             <li><b>Send your request</b>The form opens a ready-written email in your own email app — just press send. Nothing is stored on this page.</li>
             <li><b>Your manager sets you up</b>We build your diary, services and booking page, then email you your access to the full site to start your 7-day free trial.</li>
@@ -985,16 +1113,20 @@
           <div class="two">
             <div class="field">
               <label for="jBiz">Business name *</label>
-              <input type="text" id="jBiz" autocomplete="organization" placeholder="e.g. Fade &amp; Co. Barbers" />
+              <input type="text" id="jBiz" autocomplete="organization" placeholder="e.g. Smith’s Garage" />
             </div>
             <div class="field">
               <label for="jTrade">Type of business</label>
               <select id="jTrade">
-                <option>Barber shop</option>
-                <option>Hair salon</option>
+                <option>Garage / motor trade</option>
+                <option>Window cleaning</option>
+                <option>Dog grooming</option>
+                <option>Hair salon / barber shop</option>
                 <option>Beauty / nails</option>
-                <option>Tattoo / piercing</option>
+                <option>Cleaning services</option>
                 <option>Physio / clinic</option>
+                <option>Tutoring</option>
+                <option>Tattoo / piercing</option>
                 <option>Trades / services</option>
                 <option>Other</option>
               </select>
@@ -1025,7 +1157,7 @@
           </div>
           <div class="field">
             <label for="jMsg">Anything we should know? (optional)</label>
-            <textarea id="jMsg" rows="3" placeholder="e.g. We take walk-ins too, and we’re closed Mondays"></textarea>
+            <textarea id="jMsg" rows="3" placeholder="e.g. We do MOTs and services, and we’re closed Sundays"></textarea>
           </div>
           <button class="btn btn-primary" type="submit" style="width:100%">Send my request to join</button>
           <p style="text-align:center;margin-top:10px;font-size:14px">Prefer to email us yourself? Write to <a href="mailto:hello@diarycloud.co.uk">hello@diarycloud.co.uk</a></p>
@@ -1049,6 +1181,10 @@
     <div class="wrap">
       <h2 style="margin-bottom:26px">Straight answers</h2>
       <details>
+        <summary>Is DiaryCloud only for salons and barbers?</summary>
+        <p>No. Built for businesses that run on bookings — garages (MOTs, services and repairs, booked against mechanics and ramps), window cleaners, groomers, salons, clinics, tutors… If your work goes in a diary, it fits.</p>
+      </details>
+      <details>
         <summary>How does the 7-day free trial work?</summary>
         <p>Request to join and your manager sets your diary up and emails you access to the full site. You get the complete service free for 7 days — real bookings, payments and chasers. No card is taken up front. If you carry on, the founding offer makes your first two months £24.50 a month, then it’s £49 a month; if not, it simply stops.</p>
       </details>
@@ -1063,6 +1199,10 @@
       <details>
         <summary>Are there really no commission or per-staff charges?</summary>
         <p>Really. £49 covers your whole business — every staff member, every booking, every customer. We never take a cut of your takings and never charge extra as your team grows.</p>
+      </details>
+      <details>
+        <summary>Can I find an old invoice?</summary>
+        <p>Yes. DiaryCloud raises your invoices, chases them and helps you collect what’s owed — and you can search back through them by customer name or by date, over the last 12 months, and see at a glance what’s paid and what’s still outstanding.</p>
       </details>
       <details>
         <summary>Who can see my customers’ details?</summary>
@@ -1083,7 +1223,7 @@
 
 <footer class="site">
   <div class="wrap foot">
-    <p><strong style="color:var(--ink)">DiaryCloud</strong> · diarycloud.co.uk · Bookings, payments &amp; chasers for small businesses.<br />7-day free trial, then 50% off your first two months (£24.50 a month), then £49 a month. No commission. No per-staff charges.</p>
+    <p><strong style="color:var(--ink)">DiaryCloud</strong> · diarycloud.co.uk · Bookings, payments &amp; chasers for businesses that run on bookings — garages, salons, window cleaners, groomers, clinics…<br />7-day free trial, then 50% off your first two months (£24.50 a month), then £49 a month. No commission. No per-staff charges.</p>
     <nav aria-label="Footer">
       <a href="#what">What it does</a>
       <a href="#demo">See it working</a>
@@ -1391,9 +1531,9 @@
   var captions = [
     "Every DiaryCloud business gets its own booking link. Share it anywhere — socials, your website, your Google profile.",
     "Your customer picks a service — your real durations and prices, exactly as you’ve set them up.",
-    "They choose a stylist or “no preference”, then a time. Only genuinely free times show — and the slot is checked again the moment they book, so you can never be double-booked.",
+    "They choose who it’s with — a stylist, a mechanic, a groomer — or “no preference”, then a time. Only genuinely free times show — and the slot is checked again the moment they book, so you can never be double-booked.",
     "They leave their name and mobile number and tap confirm. No account, no password, no app to download.",
-    "Done — the booking is in your diary, marked “Booked online”, and the customer gets a confirmation. Day or night, even while you’re mid-appointment."
+    "Done — the booking is in your diary, marked “Booked online”, and the customer gets a confirmation. Day or night, even while you’re mid-job."
   ];
 
   var idx = 0, timer = null;
