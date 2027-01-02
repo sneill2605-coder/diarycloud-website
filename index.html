@@ -445,6 +445,75 @@
   .book-point b{color:var(--ink);display:block;margin-bottom:2px}
   .book-demo-note{text-align:center;color:var(--muted);font-weight:600;font-size:.88rem;margin-top:16px}
   @media (max-width:700px){ .book-points{grid-template-columns:1fr} }
+
+  /* ---------- Website chat help panel ---------- */
+  .dc-chat-toggle{
+    position:fixed;right:20px;bottom:20px;z-index:90;
+    display:inline-flex;align-items:center;gap:9px;
+    font:inherit;font-weight:800;font-size:1rem;cursor:pointer;
+    background:var(--brand);color:var(--brand-ink);border:2px solid transparent;
+    border-radius:999px;padding:12px 20px;min-height:52px;
+    box-shadow:0 10px 24px rgba(15,107,255,.32);
+    transition:transform .12s ease, background .12s ease;
+  }
+  .dc-chat-toggle:hover{background:var(--brand-deep)}
+  @media (prefers-color-scheme: dark){ .dc-chat-toggle:hover{background:#2f7ef2} }
+  .dc-chat-toggle:active{transform:translateY(1px)}
+  .dc-chat-toggle svg{flex:none}
+  .dc-chat-panel{
+    position:fixed;right:20px;bottom:84px;z-index:91;
+    width:min(380px,calc(100vw - 24px));
+    max-height:min(640px,calc(100dvh - 104px));
+    display:flex;flex-direction:column;overflow:hidden;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);color:var(--ink);
+    opacity:0;visibility:hidden;transform:translateY(12px);
+    transition:opacity .18s ease, transform .18s ease, visibility .18s ease;
+  }
+  .dc-chat-panel.open{opacity:1;visibility:visible;transform:none}
+  .dc-chat-head{
+    display:flex;align-items:flex-start;gap:10px;padding:14px 16px;
+    border-bottom:1px solid var(--line);background:var(--surface-2);flex:none;
+  }
+  .dc-chat-head .logo{height:40px;width:auto;display:block;background:#fff;border-radius:10px;padding:3px 8px;flex:none}
+  .dc-chat-head .dc-chat-title{flex:1;min-width:0}
+  .dc-chat-head .dc-chat-title b{font-family:"Bricolage Grotesque","Manrope",sans-serif;font-size:1.08rem;display:block;line-height:1.15}
+  .dc-chat-head .dc-chat-title span{display:block;color:var(--muted);font-weight:600;font-size:.82rem;line-height:1.4;margin-top:3px}
+  .dc-chat-close{
+    flex:none;width:44px;height:44px;min-height:44px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);border-radius:12px;cursor:pointer;
+    font:inherit;font-size:1.35rem;font-weight:800;line-height:1;display:grid;place-items:center;
+  }
+  .dc-chat-close:hover{border-color:var(--brand);color:var(--brand)}
+  .dc-chat-log{
+    overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:8px;
+    background:var(--surface);flex:1 1 auto;min-height:120px;
+  }
+  .dc-msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:.92rem;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+  .dc-msg-bot{background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start;color:var(--ink-soft)}
+  .dc-msg-bot b{color:var(--ink)}
+  .dc-msg-user{background:var(--brand);color:var(--brand-ink);border-bottom-right-radius:4px;align-self:flex-end}
+  .dc-chat-chips{padding:8px 14px 12px;border-top:1px dashed var(--line);flex:none}
+  .dc-chat-chips p{font-weight:800;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+  .dc-chiprow{display:flex;flex-wrap:wrap;gap:7px}
+  .dc-chip{
+    font:inherit;font-weight:800;font-size:.85rem;cursor:pointer;color:var(--brand-deep);
+    background:var(--surface);border:1.5px solid var(--line);border-radius:999px;
+    padding:8px 13px;min-height:44px;
+  }
+  @media (prefers-color-scheme: dark){ .dc-chip{color:var(--brand)} }
+  .dc-chip:hover{border-color:var(--brand);color:var(--brand)}
+  .dc-chat-formwrap{border-top:1px solid var(--line);background:var(--surface-2);padding:14px;flex:none}
+  .dc-chat-formwrap h3{font-size:1rem;font-weight:800;margin:0 0 4px}
+  .dc-chat-formwrap .dc-chat-note{color:var(--muted);font-weight:600;font-size:.85rem}
+  .dc-chat-form .field{margin-top:10px}
+  .dc-chat-form textarea{resize:vertical}
+  .dc-chat-form .btn{width:100%;margin-top:12px}
+  .dc-chat-sent{color:var(--ink-soft);font-weight:600;font-size:.85rem;margin-top:10px;min-height:1.2em}
+  @media (max-width:560px){
+    .dc-chat-toggle{right:12px;bottom:12px}
+    .dc-chat-panel{right:12px;bottom:76px;max-height:calc(100dvh - 88px)}
+  }
 </style>
 </head>
 <body>
@@ -1234,6 +1303,62 @@
   </div>
 </footer>
 
+<!-- ================= WEBSITE CHAT HELP ================= -->
+<button class="dc-chat-toggle" id="dcChatToggle" type="button" aria-label="Open chat help" aria-expanded="false" aria-controls="dcChatPanel">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <span>Chat to us</span>
+</button>
+
+<div class="dc-chat-panel" id="dcChatPanel" role="dialog" aria-modal="false" aria-label="DiaryCloud chat help" aria-hidden="true">
+  <div class="dc-chat-head">
+    <img class="logo" src="logo.png" alt="DiaryCloud — Booking Software" />
+    <div class="dc-chat-title">
+      <b>DiaryCloud</b>
+      <span>Ask us anything — quick answers below, or leave a message and we’ll reply within one working day.</span>
+    </div>
+    <button class="dc-chat-close" id="dcChatClose" type="button" aria-label="Close chat help">×</button>
+  </div>
+
+  <div class="dc-chat-log" id="dcChatLog" aria-live="polite">
+    <div class="dc-msg dc-msg-bot"><b>Hello — how can we help?</b><br />Tap a question below for an instant answer, or leave us a message further down and we’ll get back to you.</div>
+  </div>
+
+  <div class="dc-chat-chips">
+    <p>QUICK ANSWERS</p>
+    <div class="dc-chiprow">
+      <button class="dc-chip" type="button" data-dc-q="price">How much is it?</button>
+      <button class="dc-chip" type="button" data-dc-q="trial">Is there a free trial?</button>
+      <button class="dc-chip" type="button" data-dc-q="salons">Is it only for salons?</button>
+      <button class="dc-chip" type="button" data-dc-q="does">What does it do?</button>
+      <button class="dc-chip" type="button" data-dc-q="online">Can customers book online?</button>
+      <button class="dc-chip" type="button" data-dc-q="signup">How do I sign up?</button>
+      <button class="dc-chip" type="button" data-dc-q="privacy">Who sees my customers’ details?</button>
+    </div>
+  </div>
+
+  <div class="dc-chat-formwrap">
+    <h3>Leave a message</h3>
+    <form class="dc-chat-form" id="dcChatForm" novalidate>
+      <div class="field">
+        <label for="dcName">Your name</label>
+        <input type="text" id="dcName" autocomplete="name" placeholder="Your full name" />
+      </div>
+      <div class="field">
+        <label for="dcEmail">Email address</label>
+        <input type="email" id="dcEmail" autocomplete="email" placeholder="you@yourbusiness.co.uk" />
+      </div>
+      <div class="field">
+        <label for="dcMsg">Message</label>
+        <textarea id="dcMsg" rows="3" placeholder="What would you like to ask?"></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">Send</button>
+      <p class="err" id="dcChatErr" role="alert"></p>
+      <p class="dc-chat-sent" id="dcChatSent" role="status" aria-live="polite"></p>
+    </form>
+    <p class="dc-chat-note">Messages land with the DiaryCloud team and get a reply within one working day.</p>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -1560,6 +1685,106 @@
 
   show(0);
   if (reduceMotion) pause(); else play();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+
+  /* ================= WEBSITE CHAT HELP ================= */
+  var toggle = document.getElementById("dcChatToggle");
+  var panel = document.getElementById("dcChatPanel");
+  var closeBtn = document.getElementById("dcChatClose");
+  var log = document.getElementById("dcChatLog");
+  if (!toggle || !panel || !closeBtn || !log) return;
+
+  var answers = {
+    price: "It’s £49 a month flat after your free trial. Join on the founding offer and your first two months are 50% off — £24.50 a month. There’s no commission and no per-staff charges.",
+    trial: "Yes — 7 days free, with the full service: real bookings, payments and chasers. No card is needed to start the trial.",
+    salons: "No — DiaryCloud is for any business that runs on bookings: garages, salons, window cleaners, groomers, clinics and more. If your work goes in a diary, it fits.",
+    does: "DiaryCloud gives you a bookings diary — including a month view and your own online booking page — plus card payments, invoices that are raised, stored, searchable and reprintable, automatic reminder chasers, and a manager who helps you run it.",
+    online: "Yes — you get your own online booking page link to share anywhere. Customers pick a genuinely free slot, and every slot is checked again at the moment of booking, so there’s no double-booking.",
+    signup: "Start the free trial using the form on this page, or email hello@diarycloud.co.uk. Your manager sets you up with the 7-day trial and emails you the full user guide.",
+    privacy: "Your business controls its customer information. Phone numbers and addresses are starred out for the DiaryCloud manager — privacy by design. We never sell, share or market to your customer list."
+  };
+
+  function setOpen(open){
+    panel.classList.toggle("open", open);
+    panel.setAttribute("aria-hidden", open ? "false" : "true");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close chat help" : "Open chat help");
+    if (open) closeBtn.focus();
+  }
+
+  function addMsg(text, who){
+    var d = document.createElement("div");
+    d.className = "dc-msg " + (who === "user" ? "dc-msg-user" : "dc-msg-bot");
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  toggle.addEventListener("click", function(){
+    setOpen(!panel.classList.contains("open"));
+  });
+  closeBtn.addEventListener("click", function(){
+    setOpen(false);
+    toggle.focus();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && panel.classList.contains("open")){
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  Array.prototype.forEach.call(panel.querySelectorAll("[data-dc-q]"), function(chip){
+    chip.addEventListener("click", function(){
+      var key = chip.getAttribute("data-dc-q");
+      if (!answers[key]) return;
+      addMsg(chip.textContent.trim(), "user");
+      addMsg(answers[key], "bot");
+    });
+  });
+
+  /* Leave a message — opens the visitor's email app, like the join form */
+  var chatForm = document.getElementById("dcChatForm");
+  var chatErr = document.getElementById("dcChatErr");
+  var chatSent = document.getElementById("dcChatSent");
+  if (chatForm){
+    chatForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = document.getElementById("dcName").value.trim();
+      var email = document.getElementById("dcEmail").value.trim();
+      var msg = document.getElementById("dcMsg").value.trim();
+      if (!name || !email || !msg){
+        chatErr.textContent = "Please fill in your name, your email and a short message.";
+        chatSent.textContent = "";
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        chatErr.textContent = "That email address doesn’t look quite right — please check it and try again.";
+        chatSent.textContent = "";
+        return;
+      }
+      chatErr.textContent = "";
+      var body = [
+        "Name: " + name,
+        "Email: " + email,
+        "",
+        "Message:",
+        msg
+      ].join("\n");
+      var href = "mailto:hello@diarycloud.co.uk?subject=" + encodeURIComponent("Website chat — DiaryCloud") + "&body=" + encodeURIComponent(body);
+      var a = document.createElement("a");
+      a.href = href;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      chatSent.textContent = "Your email app should have opened with your message addressed to hello@diarycloud.co.uk — just press send there. Messages get a reply within one working day.";
+    });
+  }
 })();
 </script>
 </body>
